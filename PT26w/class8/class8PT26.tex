@@ -23,7 +23,7 @@
 \newcommand{\coursename}{確率論と統計学 I}
 \newcommand{\lecturenumber}{8}
 \hypersetup{unicode=true,colorlinks=true,urlcolor=accent,linkcolor=ink,
-  pdfauthor={中島秀太},pdftitle={第8・9回：確率変数列の収束、分布の弱収束と極限定理}}
+  pdfauthor={中島秀太},pdftitle={第8・9回：確率変数列の収束、分布収束と極限定理}}
 \pdfstringdefDisableCommands{\def\quad{ }}
 \pagestyle{fancy}
 \fancyhf{}
@@ -120,47 +120,45 @@ $X$ に概収束する部分列を用いて、列全体が $X$ に概収束す�
 \begin{enumerate}[label=\arabic*.]
 \item 同じ確率空間上で $X_n\xrightarrow{P}X$、$Y_n\xrightarrow{P}Y$ とする。
 確率収束の定義を用いて、$X_n+Y_n\xrightarrow{P}X+Y$ を証明せよ。
-\item 独立なベルヌーイ確率変数 $B_n$ が $P(B_n=1)=1/(n+1)$ を満たすとする。
+\item 独立なベルヌーイ確率変数 $B_n$ が $P(B_n=1)=1-P(B_n=0)=1/(n+1)$ を満たすとする。
 $B_n\xrightarrow{P}0$ を示せ。
 独立な事象に対する Borel--Cantelli の補題を用い、$B_n$ が概収束しないことを示せ。
 \end{enumerate}
 
 \clearpage
 \renewcommand{\lecturenumber}{9}
-\handouttitle{第9回\quad 分布の弱収束と極限定理}
+\handouttitle{第9回\quad 分布収束と極限定理}
 
-\topic{弱収束と分布収束}
-$\mu_n,\mu$ を $\R$ 上のボレル確率測度、$C_b(\R)$ を有界連続関数全体とする。
-$$\mu_n\Rightarrow\mu\quad\overset{de}{\Leftrightarrow}\quad
- \int_\R f\,d\mu_n\to\int_\R f\,d\mu\quad(\forall f\in C_b(\R)).$$
-$X_n\Rightarrow X$ は分布 $\mu_{X_n}\Rightarrow\mu_X$ を意味する。
-変数が同じ確率空間にあることは必要ない。同じ空間上では
+\topic{分布収束}
+$X_n,X$ を実数値確率変数、$C_b(\R)$ を $\R$ 上の有界連続な実数値関数全体とする。
+$$X_n\Rightarrow X\quad\overset{\mathrm{def}}{\Longleftrightarrow}\quad
+ \E[f(X_n)]\to\E[f(X)]\quad(\forall f\in C_b(\R)).$$
+$X_n,X$ は異なる確率空間上でもよく、確率は各変数の空間でとる。同じ空間上では
 $$X_n\to X\ \text{a.s.}\quad\Longrightarrow\quad
  X_n\xrightarrow{P}X\quad\Longrightarrow\quad X_n\Rightarrow X.$$
-弱収束は、次の開集合の条件、閉集合の条件のそれぞれと同値である。
-$$\mu(O)\le\liminf_n\mu_n(O)\quad(O\text{ は開}),\qquad
- \limsup_n\mu_n(F)\le\mu(F)\quad(F\text{ は閉}).$$
+分布収束は、次の開集合の条件、閉集合の条件のそれぞれと同値である。
+$$P(X\in O)\le\liminf_n P(X_n\in O)\quad(O\text{ は開}),\qquad
+ \limsup_n P(X_n\in F)\le P(X\in F)\quad(F\text{ は閉}).$$
 
 \topic{L\'evy の連続性定理}
-$\varphi_n(t)=\int_\R e^{itx}\,\mu_n(dx)$、
-$\varphi_\mu(t)=\int_\R e^{itx}\,\mu(dx)$ とする。
+$X_n$ の特性関数を $\varphi_n(t)=\E[e^{itX_n}]$ とする。
 \keybox{
-$$\mu_n\Rightarrow\mu\quad\Longleftrightarrow\quad
- \varphi_n(t)\to\varphi_\mu(t)\quad(\forall t\in\R).$$
+$$X_n\Rightarrow X\quad\Longleftrightarrow\quad
+ \E[e^{itX_n}]\to\E[e^{itX}]\quad(\forall t\in\R).$$
 さらに $\varphi_n(t)\to\varphi(t)$ がすべての $t\in\R$ で成り立ち、
-$\varphi$ が原点で連続なら、$\varphi=\varphi_\mu$ となる確率測度 $\mu$ が一意に存在し、
-$\mu_n\Rightarrow\mu$ となる。}
+$\varphi$ が原点で連続なら、$\varphi(t)=\E[e^{itX}]$（$t\in\R$）となる実数値確率変数 $X$ が存在し、
+$X_n\Rightarrow X$ となる。$X$ の分布は $\varphi$ によって一意に定まる。}
 原点での連続性の必要性は次からわかる。$X_n\sim N(0,n)$ では
 $$\varphi_n(t)=e^{-nt^2/2}\longrightarrow
  \begin{cases}1,&t=0,\\0,&t\ne0,\end{cases}$$
 となり、極限は特性関数にならない。
 
-\topic{緊密性と弱収束する部分列}
+\topic{緊密性と分布収束する部分列}
 実数値確率変数列 $(X_n)$ が緊密であるとは
 $$\lim_{R\to\infty}\sup_n P(|X_n|>R)=0$$
 となることである。各確率は $X_n$ が定義された確率空間でとる。
 緊密な確率変数列の任意の部分列には、さらに分布収束する部分列がある（Prokhorov の定理）。
-すべての分布収束する部分列の極限分布が同じ $\mu$ なら、列全体の分布が $\mu$ に弱収束する。
+緊密な列について、分布収束する部分列の極限分布がすべて同じ $\mu$ なら、列全体が分布収束し、その極限分布は $\mu$ である。
 
 \topic{演習問題}
 \begin{enumerate}[label=\arabic*.]
@@ -175,7 +173,7 @@ $$\lim_{R\to\infty}\sup_n P(|X_n|>R)=0$$
 $X_n\Rightarrow X$ と $Y_n\Rightarrow Y$ だけでは、$X_n+Y_n\Rightarrow X+Y$ とは限らないことを示す反例を構成せよ。
 \item 緊密な確率変数列 $(Z_n)$ に対し、$Z_n$ の分布関数を $F_n$ とする。
 部分列 $(F_{n_k})$ がすべての $q\in\mathbb Q$ で $F_{n_k}(q)\to G(q)$ を満たすと仮定し、
-$x\in\R$ に対して $F(x)=\inf\{G(q):q\in\mathbb Q,\ q>x\}$ とおく。
+$x\in\R$ に対して $F(x)=\inf\{G(q):q\in\mathbb Q,\ q>x\}$ とおく。 AIを用いた場合は、何を相談したかを解答に記すこと。
 \begin{enumerate}[label=(\arabic*),leftmargin=2.1em]
 \item $F$ は単調非減少かつ右連続であり、$F$ の任意の連続点 $x$ で $F_{n_k}(x)\to F(x)$ が成り立つ。
 \item 緊密性より $\lim_{x\to-\infty}F(x)=0$、$\lim_{x\to\infty}F(x)=1$ を示し、$F$ が分布関数であることを導け。
