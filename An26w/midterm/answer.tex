@@ -30,16 +30,15 @@
 $\theta=\arctan x$ とおく。$x>0$ なので $0<\theta<\pi/2$ であり、$\tan\theta=x$ である。したがって $0<\pi/2-\theta<\pi/2$ であり、$\tan(\pi/2-\theta)=1/\tan\theta=1/x$ となる。$\arctan$ の定義より $\arctan(1/x)=\pi/2-\theta$ だから、$\arctan x+\arctan(1/x)=\pi/2$ である。
 
 \ans{2}
-$x^2+2x+5=(x+1)^2+4$ である。分子を $x+3=\tfrac12(2x+2)+2$ と分けると、
+$x^2+4x+3=(x+1)(x+3)$ である。分子を $x+5=2(x+3)-(x+1)$ と書くと、
 $$
 \begin{aligned}
-\int\frac{x+3}{x^2+2x+5}\,dx
-&=\frac12\int\frac{2x+2}{x^2+2x+5}\,dx
-   +\int\frac{2}{(x+1)^2+4}\,dx\\
-&=\frac12\log(x^2+2x+5)+\arctan\frac{x+1}{2}+C .
+\int\frac{x+5}{x^2+4x+3}\,dx
+&=\int\left(\frac{2}{x+1}-\frac{1}{x+3}\right)dx\\
+&=2\log|x+1|-\log|x+3|+C .
 \end{aligned}
 $$
-分母は常に正なので、これは実数全体で成り立つ。$C$ は積分定数である。
+$C$ は積分定数であり、区間 $(-\infty,-3)$、$(-3,-1)$、$(-1,\infty)$ ごとに選べる。
 
 \ans{3}
 小長方形の面積は $2/n^2$、右上の頂点は $(2i/n,j/n)$（$1\le i,j\le n$）である。したがってリーマン和は
@@ -50,7 +49,16 @@ S_n=\sum_{i=1}^n\sum_{j=1}^n\frac{2i}{n}\frac{j}{n}\frac{2}{n^2}
 $$
 よって $\iint_K xy\,dx\,dy=\lim_{n\to\infty}S_n=1$ である。
 
-\ans{4}\par
+\ans{4}
+$x$ を固定して $y$ について先に積分する。
+$$
+\iint_D (x+y)\,dx\,dy
+=\int_0^1\int_0^2 (x+y)\,dy\,dx
+=\int_0^1 (2x+2)\,dx
+=\left[x^2+2x\right]_0^1=3.
+$$
+
+\ans{5}\par
 \begin{minipage}[c]{0.26\linewidth}
 \centering
 \begin{tikzpicture}[scale=1.55]
@@ -72,7 +80,7 @@ $$
 $$
 \end{minipage}
 
-\ans{5}
+\ans{6}
 $R>1$ とする。広義積分の定義より、
 $$
 \begin{aligned}
@@ -83,7 +91,7 @@ $$
 $$
 
 \newpage
-\ans{6}
+\ans{7}
 $u=x+y$, $v=x-y$ を $x,y$ について解くと、$T(u,v)=\left((u+v)/2,(u-v)/2\right)$ となる。そのヤコビアンは
 $$
 J_T=\frac{\partial(x,y)}{\partial(u,v)}
@@ -95,21 +103,14 @@ $$
 =\frac12\int_0^2 u\,du\int_0^3 v\,dv=\frac92 .
 $$
 
-\ans{7}
-底面 $D=\{(x,y):x^2+y^2\le 1\}$ の各点で、立体の高さは $2-x^2-y^2$ である。極座標に変換すると、体積は
-$$
-\iint_D(2-x^2-y^2)\,dx\,dy
-=\int_0^{2\pi}\!\int_0^1(2-r^2)r\,dr\,d\theta
-=2\pi\left(1-\frac14\right)=\frac{3\pi}{2}.
-$$
-
 \ans{8}
-原点からの距離を $r$、$z$ 軸の正の向きから測る角を $\alpha$、方位角を $\theta$ とする。上半球では $0\le r\le 2$, $0\le\alpha\le\pi/2$, $0\le\theta\le 2\pi$ である。密度は $r^2$、体積要素は $r^2\sin\alpha\,dr\,d\alpha\,d\theta$ だから、質量は
+$x,y$ を固定して $z$ について積分すると、$\int_0^2(x+y+z)\,dz=2x+2y+2$ となる。続いて $y$、$x$ の順に積分すると、
 $$
-\int_0^{2\pi}\!\int_0^{\pi/2}\!\int_0^2
-r^4\sin\alpha\,dr\,d\alpha\,d\theta
-=2\pi\cdot 1\cdot\frac{32}{5}=\frac{64\pi}{5}.
+\int_0^1\int_0^1 (2x+2y+2)\,dy\,dx
+=\int_0^1 (2x+3)\,dx
+=\left[x^2+3x\right]_0^1=4
 $$
+となる。
 
 \ans{9}\par
 \noindent\begin{minipage}[c]{0.40\linewidth}
@@ -150,20 +151,20 @@ $$
 (1)\enspace 極座標では面積要素が $r\,dr\,d\varphi$ なので、
 $$
 \begin{aligned}
-M&=\int_0^{2\pi}\int_0^R f(r\cos\varphi,r\sin\varphi)\,r\,dr\,d\varphi,\\
-H(\theta)&=\int_\theta^{\theta+\pi}\int_0^R f(r\cos\varphi,r\sin\varphi)\,r\,dr\,d\varphi.
+M&=\int_0^{2\pi}\int_0^6 f(r\cos\varphi,r\sin\varphi)\,r\,dr\,d\varphi,\\
+H(\theta)&=\int_\theta^{\theta+\pi}\int_0^6 f(r\cos\varphi,r\sin\varphi)\,r\,dr\,d\varphi.
 \end{aligned}
 $$
 
 (2)\enspace $H(\theta)$ と $H(\theta+\pi)$ は、同じ直線で分けた二つの半円に載ったチーズの質量である。共通の境界は面積が $0$ なので、$H(\theta)+H(\theta+\pi)=M$ である。したがって $H(0)-M/2$ と $H(\pi)-M/2$ は互いに符号が反対か、ともに $0$ である。$H$ は連続なので、中間値の定理より $H(\theta)=M/2$ を満たす $\theta\in[0,\pi]$ が存在する。この直線は円の中心を通るため、面積も二等分する。
 
-(3)\enspace 円板の対称性により $x$ と $y$ の項の積分はともに $0$ なので、$M=\rho_0\pi R^2$ である。(1) の式で $r$ について先に積分すると、
+(3)\enspace 円板の対称性により $x$ と $y$ の項の積分はともに $0$ なので、$M=36\pi$ である。(1) の式で $r$ について先に積分すると、
 $$
 \begin{aligned}
 H(\theta)
-&=\rho_0R^2\int_\theta^{\theta+\pi}
-\left(\frac12+\frac{\cos\varphi}{6}+\frac{\sin\varphi}{9}\right)d\varphi\\
-&=\frac M2+\frac{\rho_0R^2}{9}\bigl(2\cos\theta-3\sin\theta\bigr).
+&=\int_\theta^{\theta+\pi}
+\left(18+6\cos\varphi+4\sin\varphi\right)d\varphi\\
+&=\frac M2+4\bigl(2\cos\theta-3\sin\theta\bigr).
 \end{aligned}
 $$
 面積を二等分する直線は円の中心を通る。実際、中心からずれた直線では、中心を含む側に半円に加えて正の面積をもつ部分ができる。チーズの質量を二等分する条件は $H(\theta)=M/2$、すなわち $2\cos\theta-3\sin\theta=0$ である。したがって、求める直線の方程式は $2x-3y=0$ である。
