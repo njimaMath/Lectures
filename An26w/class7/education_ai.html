@@ -105,20 +105,35 @@ figcaption{font-size:18px;color:var(--muted);text-align:center;margin-top:10px}
 .chart-point{fill:var(--accent);stroke:var(--bg);stroke-width:2}
 .chart-value{fill:var(--ink);font-size:18px;font-variant-numeric:tabular-nums}
 .performance-note{font-size:17px;line-height:1.5;color:var(--muted);margin-top:10px}
-.comparison{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}
-.bars{display:flex;flex-direction:column;gap:21px}
-.bar-label{font-size:22px;margin-bottom:8px}
-.bar-track{background:#e6e8e2;width:100%;height:46px;border-radius:3px}
-.bar{height:100%;background:var(--accent);display:flex;align-items:center;justify-content:flex-end;padding-right:14px;color:white;font-size:24px;border-radius:3px}
-.bar.lower{background:var(--warm);width:83%}
-.study-note{font-size:19px;color:var(--muted);margin-top:18px;line-height:1.6}
-.brain-panels .panel{min-height:195px}
-.brain-panels p{font-size:24px}
-.flow{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr;align-items:center;gap:10px;margin:17px 0 25px}
-.flow .panel{text-align:center;padding:26px 16px}
-.flow h3{font-size:27px;margin-bottom:8px}
-.flow p{font-size:22px}
-.arrow{font-size:36px;color:var(--muted);text-align:center}
+.learning-slide h2{font-size:40px;margin-bottom:18px}
+.learning-slide .lead{font-size:24px;line-height:1.6;margin-bottom:18px}
+.learning-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:23px;line-height:1.5}
+.learning-table th,.learning-table td{padding:13px 20px;text-align:left;border-bottom:1px solid var(--line)}
+.learning-table thead{background:var(--soft);font-size:21px}
+.learning-table th:first-child{width:40%}
+.learning-table th:nth-child(2){width:24%}
+.learning-table td:nth-child(2){color:var(--accent);font-variant-numeric:tabular-nums}
+.learning-note{font-size:18px;line-height:1.6;color:var(--muted);margin-top:14px}
+.learning-slide .takeaway{font-size:25px;padding-top:15px}
+.learning-slide .rule{font-size:25px;padding:15px 22px}
+.evidence-grid .panel{padding:20px 24px}
+.evidence-grid h3{font-size:25px;margin-bottom:12px}
+.evidence-grid p{font-size:22px;line-height:1.65}
+.evidence-grid .study-meta{font-size:17px;line-height:1.5;color:var(--muted);margin-bottom:9px}
+.evidence-grid .study-detail{font-size:19px;line-height:1.6;color:var(--muted);margin-top:12px}
+.policy-slide h2{font-size:40px;margin-bottom:18px}
+.policy-layout{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.policy-cards{display:grid;gap:12px}
+.policy-card{padding:13px 20px}
+.policy-card h3{font-size:23px;line-height:1.4;margin-bottom:6px}
+.policy-card p{font-size:21px;line-height:1.55}
+.policy-card.uncertain{border-style:dashed}
+.policy-figure > svg{display:block;width:100%;height:330px}
+.policy-figure figcaption{font-size:17px;line-height:1.6;text-align:left;margin-top:8px}
+.policy-slide .takeaway{font-size:23px;padding-top:15px}
+.prompt{margin:0;padding:24px 30px;border-left:3px solid var(--accent);background:var(--soft);font-size:27px;line-height:1.8}
+.reply{margin-top:23px;font-size:26px;line-height:1.7}
+.error-equation{color:var(--warm);margin:0 0 10px}
 .ai-cautions{margin:0;display:grid;gap:17px}
 .ai-cautions > div{display:grid;grid-template-columns:250px 1fr;gap:24px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .ai-cautions dt{font-size:24px;line-height:1.6;color:var(--accent)}
@@ -383,13 +398,13 @@ window.MathJax = {
   <div class="chapter-number">第３部</div>
   <h1>AIを用いた学習について</h1>
   <div class="agenda">
-    <p>1．科目別の性能とその発展</p><p>2．学習への悪影響と脳活動</p>
-    <p>3．AIを用いた学習の理想形</p><p>4．学習に使うときの注意</p>
+    <p>1．科目別の性能とその発展</p><p>2．学習・能力への影響と脳活動</p>
+    <p>3．AIを使う場面の整理</p><p>4．授業での使用例と注意</p>
   </div>
 </section>
 
-<section class="slide performance-slide" aria-label="AIの科目別の性能と発展">
-  <div class="topline"><span>第３部・AIを用いた学習</span><span>1．科目別の性能</span></div>
+<section class="slide performance-slide" id="ai-subject-progress" aria-label="AIの科目別の性能と発展">
+  <div class="topline"><span>第３部・AIを用いた学習</span><span>1．科目別の性能（1/2）</span></div>
   <h2>AIの得点率は、科目ごとにどう変わったか。</h2>
   <p class="performance-models">共通テスト：2024年 GPT-4 ／ 2025年 o1 ／ 2026年 GPT-5.2 Thinking</p>
   <div class="performance-grid">
@@ -505,71 +520,245 @@ window.MathJax = {
   </div></div>
 </section>
 
-<section class="slide" aria-label="AIへの依存と学習への悪影響">
-  <div class="topline"><span>第３部・AIを用いた学習</span><span>2．学習への悪影響</span></div>
-  <h2>答えを任せると、自力で解く練習が減る。</h2>
-  <p class="lead">高校数学の実験では、約1,000人を対象にAIの使い方を比較した。</p>
-  <div class="comparison">
-    <div class="bars" role="img" aria-label="後のAIなし試験における比較。AIなしで練習した群を100とすると、自由にAIを使った群は約83。相対的に17パーセント低い。">
-      <div>
-        <div class="bar-label">AIなしで練習した群</div>
-        <div class="bar-track"><div class="bar" style="width:100%">100</div></div>
-      </div>
-      <div>
-        <div class="bar-label">自由にAIを使って練習した群</div>
-        <div class="bar-track"><div class="bar lower">約83</div></div>
-      </div>
-      <p class="study-note">後のAIなし試験の成績。<br>AIなし群を100とした、相対的な比較。</p>
-    </div>
-    <div class="panel warm-panel">
-      <h3>練習中の高得点だけでは測れない。</h3>
-      <p>自由にAIを使った群は、<br>後の試験で成績が約17％低かった。</p>
-      <p class="small" style="margin-top:16px">ヒント中心のAIでは、この悪影響がおおむね抑えられた。</p>
-    </div>
+<section class="slide performance-slide" id="ai-subject-benchmark" aria-label="MMLU-Proでの科目別の正答率">
+  <div class="topline"><span>第３部・AIを用いた学習</span><span>1．科目別の性能（2/2）</span></div>
+  <h2>MMLU-Proで見る、Geminiの科目別正答率。</h2>
+  <p class="performance-models">2024年 Gemini 1.5 Pro-002 ／ 2025年 Gemini 2.5 Pro Exp ／ 2026年 Gemini 3.1 Pro</p>
+  <div class="performance-grid">
+    <figure class="subject-chart" data-scores="51.7,88.8,95.5">
+      <h3 id="mmlu-math">数学</h3>
+      <svg viewBox="0 0 360 145" role="img" aria-labelledby="mmlu-math mmlu-math-description">
+        <desc id="mmlu-math-description">2024年51.7％、2025年88.8％、2026年95.5％。縦軸は0％から100％。</desc>
+        <path class="chart-grid" d="M52 24 H336 M52 69 H336 M52 114 H336"/>
+        <g class="chart-axis" text-anchor="end">
+          <text x="44" y="29">100％</text><text x="44" y="74">50％</text><text x="44" y="119">0％</text>
+        </g>
+        <polyline class="chart-line" points="72,67.4 196,34.0 320,28.1"/>
+        <circle class="chart-point" cx="72" cy="67.4" r="4.5"/><text class="chart-value" x="72" y="57.4" text-anchor="middle">51.7％</text>
+        <circle class="chart-point" cx="196" cy="34.0" r="4.5"/><text class="chart-value" x="196" y="24.0" text-anchor="middle">88.8％</text>
+        <circle class="chart-point" cx="320" cy="28.1" r="4.5"/><text class="chart-value" x="320" y="18.1" text-anchor="middle">95.5％</text>
+        <g class="chart-axis" text-anchor="middle">
+          <text x="72" y="139">2024</text><text x="196" y="139">2025</text><text x="320" y="139">2026</text>
+        </g>
+      </svg>
+    </figure>
+    <figure class="subject-chart" data-scores="80.7,88.3,93.2">
+      <h3 id="mmlu-physics">物理</h3>
+      <svg viewBox="0 0 360 145" role="img" aria-labelledby="mmlu-physics mmlu-physics-description">
+        <desc id="mmlu-physics-description">2024年80.7％、2025年88.3％、2026年93.2％。縦軸は0％から100％。</desc>
+        <path class="chart-grid" d="M52 24 H336 M52 69 H336 M52 114 H336"/>
+        <g class="chart-axis" text-anchor="end">
+          <text x="44" y="29">100％</text><text x="44" y="74">50％</text><text x="44" y="119">0％</text>
+        </g>
+        <polyline class="chart-line" points="72,41.4 196,34.5 320,30.1"/>
+        <circle class="chart-point" cx="72" cy="41.4" r="4.5"/><text class="chart-value" x="72" y="31.4" text-anchor="middle">80.7％</text>
+        <circle class="chart-point" cx="196" cy="34.5" r="4.5"/><text class="chart-value" x="196" y="24.5" text-anchor="middle">88.3％</text>
+        <circle class="chart-point" cx="320" cy="30.1" r="4.5"/><text class="chart-value" x="320" y="20.1" text-anchor="middle">93.2％</text>
+        <g class="chart-axis" text-anchor="middle">
+          <text x="72" y="139">2024</text><text x="196" y="139">2025</text><text x="320" y="139">2026</text>
+        </g>
+      </svg>
+    </figure>
+    <figure class="subject-chart" data-scores="62.2,87.4,92.1">
+      <h3 id="mmlu-chemistry">化学</h3>
+      <svg viewBox="0 0 360 145" role="img" aria-labelledby="mmlu-chemistry mmlu-chemistry-description">
+        <desc id="mmlu-chemistry-description">2024年62.2％、2025年87.4％、2026年92.1％。縦軸は0％から100％。</desc>
+        <path class="chart-grid" d="M52 24 H336 M52 69 H336 M52 114 H336"/>
+        <g class="chart-axis" text-anchor="end">
+          <text x="44" y="29">100％</text><text x="44" y="74">50％</text><text x="44" y="119">0％</text>
+        </g>
+        <polyline class="chart-line" points="72,58.0 196,35.3 320,31.1"/>
+        <circle class="chart-point" cx="72" cy="58.0" r="4.5"/><text class="chart-value" x="72" y="48.0" text-anchor="middle">62.2％</text>
+        <circle class="chart-point" cx="196" cy="35.3" r="4.5"/><text class="chart-value" x="196" y="25.3" text-anchor="middle">87.4％</text>
+        <circle class="chart-point" cx="320" cy="31.1" r="4.5"/><text class="chart-value" x="320" y="21.1" text-anchor="middle">92.1％</text>
+        <g class="chart-axis" text-anchor="middle">
+          <text x="72" y="139">2024</text><text x="196" y="139">2025</text><text x="320" y="139">2026</text>
+        </g>
+      </svg>
+    </figure>
+    <figure class="subject-chart" data-scores="86.5,93.0,95.8">
+      <h3 id="mmlu-biology">生物</h3>
+      <svg viewBox="0 0 360 145" role="img" aria-labelledby="mmlu-biology mmlu-biology-description">
+        <desc id="mmlu-biology-description">2024年86.5％、2025年93.0％、2026年95.8％。縦軸は0％から100％。</desc>
+        <path class="chart-grid" d="M52 24 H336 M52 69 H336 M52 114 H336"/>
+        <g class="chart-axis" text-anchor="end">
+          <text x="44" y="29">100％</text><text x="44" y="74">50％</text><text x="44" y="119">0％</text>
+        </g>
+        <polyline class="chart-line" points="72,36.2 196,30.3 320,27.8"/>
+        <circle class="chart-point" cx="72" cy="36.2" r="4.5"/><text class="chart-value" x="72" y="26.2" text-anchor="middle">86.5％</text>
+        <circle class="chart-point" cx="196" cy="30.3" r="4.5"/><text class="chart-value" x="196" y="20.3" text-anchor="middle">93.0％</text>
+        <circle class="chart-point" cx="320" cy="27.8" r="4.5"/><text class="chart-value" x="320" y="17.8" text-anchor="middle">95.8％</text>
+        <g class="chart-axis" text-anchor="middle">
+          <text x="72" y="139">2024</text><text x="196" y="139">2025</text><text x="320" y="139">2026</text>
+        </g>
+      </svg>
+    </figure>
+    <figure class="subject-chart" data-scores="55.2,75.5,85.6">
+      <h3 id="mmlu-history">歴史</h3>
+      <svg viewBox="0 0 360 145" role="img" aria-labelledby="mmlu-history mmlu-history-description">
+        <desc id="mmlu-history-description">2024年55.2％、2025年75.5％、2026年85.6％。縦軸は0％から100％。</desc>
+        <path class="chart-grid" d="M52 24 H336 M52 69 H336 M52 114 H336"/>
+        <g class="chart-axis" text-anchor="end">
+          <text x="44" y="29">100％</text><text x="44" y="74">50％</text><text x="44" y="119">0％</text>
+        </g>
+        <polyline class="chart-line" points="72,64.3 196,46.0 320,37.0"/>
+        <circle class="chart-point" cx="72" cy="64.3" r="4.5"/><text class="chart-value" x="72" y="54.3" text-anchor="middle">55.2％</text>
+        <circle class="chart-point" cx="196" cy="46.0" r="4.5"/><text class="chart-value" x="196" y="36.0" text-anchor="middle">75.5％</text>
+        <circle class="chart-point" cx="320" cy="37.0" r="4.5"/><text class="chart-value" x="320" y="27.0" text-anchor="middle">85.6％</text>
+        <g class="chart-axis" text-anchor="middle">
+          <text x="72" y="139">2024</text><text x="196" y="139">2025</text><text x="320" y="139">2026</text>
+        </g>
+      </svg>
+    </figure>
   </div>
-  <p class="takeaway small">この実験が示すのは、使い方による技能習得の差。能力が必ず消えるという結果ではない。</p>
-  <div class="footer"><div class="sources"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/" target="_blank" rel="noopener">高校数学での無作為化比較実験（2025年）</a></div></div>
-</section>
-
-<section class="slide" aria-label="AI利用と脳活動の変化">
-  <div class="topline"><span>第３部・AIを用いた学習</span><span>2．脳活動の変化</span></div>
-  <h2>脳活動の違いは、何を示すか。</h2>
-  <p class="lead">文章作成の予備研究では、54人の脳波と記憶を調べた。</p>
-  <div class="grid2 brain-panels">
-    <div class="panel">
-      <h3>報告されたこと</h3>
-      <p>AIを使った群では、脳領域間の活動の連動が弱かった。</p>
-      <p class="small muted" style="margin-top:16px">書いた内容を引用することにも苦労した。</p>
-    </div>
-    <div class="panel soft">
-      <h3>この研究では分からないこと</h3>
-      <p>脳の損傷や、能力が永久に失われることは示していない。</p>
-      <p class="small muted" style="margin-top:16px">少人数・特定課題での査読前原稿。<br>長期的な影響は、さらに検証が必要。</p>
-    </div>
-  </div>
-  <p class="takeaway">自分で考え、思い出し、説明する機会を残そう。</p>
+  <p class="performance-note">年はモデルの公開年。共通テストとは試験もモデル系列も異なるため、得点率と正答率を直接比べることはできない。</p>
   <div class="footer"><div class="sources">
-    <a href="https://arxiv.org/abs/2506.08872" target="_blank" rel="noopener">脳波と文章作成の予備研究（2025年）</a>
-    <a href="https://www.brainonllm.com/faq" target="_blank" rel="noopener">研究者による説明と注意点</a>
+    <a href="https://tiger-lab-mmlu-pro.hf.space/" target="_blank" rel="noopener">TIGER-Lab：MMLU-Pro</a>
   </div></div>
 </section>
 
-<section class="slide" aria-label="AIを用いた学習の理想形">
-  <div class="topline"><span>第３部・AIを用いた学習</span><span>3．学習の理想形</span></div>
-  <h2>目標は、AIを閉じても解けること。</h2>
-  <div class="flow">
-    <div class="panel"><h3>自分で考える</h3><p>途中式を書き、<br>疑問を絞る。</p></div>
-    <div class="arrow" aria-hidden="true">→</div>
-    <div class="panel soft"><h3>ヒントを聞く</h3><p>答えを待たず、<br>自分で続きを書く。</p></div>
-    <div class="arrow" aria-hidden="true">→</div>
-    <div class="panel"><h3>自力で解き直す</h3><p>AIを閉じて、<br>理由まで説明する。</p></div>
+<section class="slide learning-slide" id="ai-learning-performance" aria-label="AI使用中の成績と自力で解く力">
+  <div class="topline"><span>第３部・AIを用いた学習</span><span>2．学習・能力への影響（1/3）</span></div>
+  <h2>AIと解けても、自力で解けるとは限らない。</h2>
+  <p class="lead">高校数学の授業で約1,000人を比較した実験（Bastaniほか、2025年）。</p>
+  <table class="learning-table" aria-label="AIの使い方による練習中とAIなし試験の成績の比較">
+    <thead><tr><th scope="col">練習中の使い方</th><th scope="col">練習中の成績</th><th scope="col">その後のAIなし試験</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">AIなし</th><td>基準</td><td>基準</td></tr>
+      <tr><th scope="row">自由に質問できるAI</th><td>約48％高い</td><td class="warm">約17％低い</td></tr>
+      <tr><th scope="row">ヒント中心のAI</th><td>約127％高い</td><td>統計的な差は確認されず</td></tr>
+    </tbody>
+  </table>
+  <p class="learning-note">％はAIなし群に対する相対差。得点率の差（％ポイント）ではない。<br>試験が測ったのは短期の学習。「差が確認されない」は、同等性や長期的な優位の証明ではない。</p>
+  <p class="takeaway">練習中の高得点と、AIを外した後に残る技能を分けて見よう。</p>
+  <div class="footer"><div class="sources"><a href="https://www.pnas.org/doi/10.1073/pnas.2422633122" target="_blank" rel="noopener">Bastaniほか：高校数学での無作為化比較実験（PNAS、2025年）</a></div></div>
+</section>
+
+<section class="slide learning-slide" id="ai-learning-retention" aria-label="AIによる長期的な学習効果の証拠と限界">
+  <div class="topline"><span>第３部・AIを用いた学習</span><span>2．学習・能力への影響（2/3）</span></div>
+  <h2>長く身につくかは、まだ研究の途中。</h2>
+  <p class="lead">2026年の中学生の実験では、利用の仕方と練習の構造が課題になった。</p>
+  <div class="grid2 evidence-grid">
+    <div class="panel">
+      <p class="study-meta">18校・2年間の学校実験／Khanmigo</p>
+      <h3>AIを用意するだけでは足りない。</h3>
+      <p>数学の成績は小幅に改善。伸びは、AIなしの演習でも報告される範囲だった。</p>
+      <p class="study-detail">AIとの対話は少なかった。AI自体の上乗せ効果は、確かめきれていない。</p>
+    </div>
+    <div class="panel soft">
+      <p class="study-meta">6,000人超・1週間後の試験／NUMI</p>
+      <h3>誤りから学ぶ仕組みが重要。</h3>
+      <p>AIは誤答後の修正を助けた。ただし、後日の試験での改善は限定的だった。</p>
+      <p class="study-detail">習得を確認して先へ進む方式との併用で、一部の既習課題に弱い改善の証拠。</p>
+    </div>
   </div>
-  <div class="grid2">
-    <p class="small">AIの説明は、配布資料の仮定・公式・計算と照らし合わせる。</p>
-    <p class="small">翌日に類題を解き、何も見ずにできるか確かめる。</p>
+  <p class="learning-note">いずれも中学生を対象とした査読前の研究。高校生の数年後の技能まで結論づけることはできない。</p>
+  <p class="rule">学習効果は、時間を置いた自力試験や、初めて解く類題でも確かめよう。</p>
+  <div class="footer"><div class="sources">
+    <a href="https://www.nber.org/papers/w35620" target="_blank" rel="noopener">Oreopoulos・Low（2026年、NBER 35620）</a>
+    <a href="https://www.nber.org/papers/w35621" target="_blank" rel="noopener">Oreopoulosほか（2026年、NBER 35621）</a>
+  </div></div>
+</section>
+
+<section class="slide learning-slide" id="ai-learning-brain" aria-label="AI利用による脳活動と学習成績の変化">
+  <div class="topline"><span>第３部・AIを用いた学習</span><span>2．学習・能力への影響（3/3）</span></div>
+  <h2>脳活動の違いだけで、能力は決められない。</h2>
+  <p class="lead">AIが代わりに行う作業と、自分が考える作業によって結果は変わる。</p>
+  <div class="grid2 evidence-grid">
+    <div class="panel warm-panel">
+      <p class="study-meta">54人の成人・文章作成／2025年・査読前</p>
+      <h3>AIに文章作成を任せた実験</h3>
+      <p>AI群は脳波で測った領域間の連動が弱く、自分の文章を正確に引用することにも苦労した。</p>
+      <p class="study-detail">この結果は、脳の損傷や恒久的な能力低下を示したものではない。</p>
+    </div>
+    <div class="panel soft">
+      <p class="study-meta">57人・講義前の対話／2026年・Neuron</p>
+      <h3>AIと対話してから学ぶ実験</h3>
+      <p>短い対話をしてから講義を見ると、理解度と、学習中の脳活動の同調が改善した。</p>
+      <p class="study-detail">AIとの対話でも、人間の指導者との対話に近い学習効果が報告された。</p>
+    </div>
   </div>
-  <p class="rule">分かった感覚を、自分でできるかの確認につなげる。</p>
-  <div class="footer"><div class="sources"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/" target="_blank" rel="noopener">参考：ヒントを中心にする学習支援の実験</a></div></div>
+  <p class="learning-note">対象・課題・測定法が異なる研究。別の50人の予備研究でも、脳波上の関与が大きい条件と、<br>直後の試験が最も伸びた条件は一致しなかった。長期的な技能や脳発達への影響は、なお未確定。</p>
+  <p class="takeaway">脳の指標と、自分で思い出し、解き直せるかを併せて見よう。</p>
+  <div class="footer"><div class="sources">
+    <a href="https://arxiv.org/abs/2506.08872" target="_blank" rel="noopener">Kosmynaほか（2025年、査読前）</a>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/42066775/" target="_blank" rel="noopener">Pengほか（2026年、Neuron）</a>
+    <a href="https://arxiv.org/abs/2609.00584" target="_blank" rel="noopener">Deffargesほか（2026年、査読前）</a>
+  </div></div>
+</section>
+
+<section class="slide policy-slide" id="ai-use-policy" aria-label="AIを使う場面の整理と使用度の概念図">
+  <div class="topline"><span>第３部・AIを用いた学習</span><span>3．AIを使う場面の整理</span></div>
+  <h2>AIを使う場面を整理する。</h2>
+  <div class="policy-layout">
+    <div class="policy-cards">
+      <div class="panel warm-panel policy-card">
+        <h3 class="warm">AIを使うべきでないところ</h3>
+        <p>自分が専門とする技能の習得<br>問題を丸ごとAIに任せること</p>
+      </div>
+      <div class="panel soft policy-card">
+        <h3 class="accent">使ってもよいところ</h3>
+        <p>問題作成<br>成果物を洗練させる作業</p>
+      </div>
+      <div class="panel policy-card uncertain">
+        <h3>まだよく分からないところ</h3>
+        <p>解き方を聞くこと<br>解答を見てから自分で考えること</p>
+      </div>
+    </div>
+    <figure class="policy-figure">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" role="img" aria-labelledby="ai-use-curve-title ai-use-curve-desc">
+        <title id="ai-use-curve-title">AIの使用度と自分の能力の関係を考える逆U字の概念図</title>
+        <desc id="ai-use-curve-desc">横軸はAIの使用度、縦軸はAIなしで発揮できる自分の能力。使用が増えると伸びるが、考える作業を任せすぎると下がる、という仮説を表す。実測値ではない。</desc>
+        <defs>
+          <marker id="ai-use-axis-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 1 L6 4 L0 7" fill="none" stroke="#52616b" stroke-width="1.3"/></marker>
+          <linearGradient id="ai-use-curve-color" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#237d82"/><stop offset="48%" stop-color="#237d82"/><stop offset="100%" stop-color="#a44e2c"/></linearGradient>
+        </defs>
+        <g fill="none" stroke="#52616b" stroke-width="1.5" marker-end="url(#ai-use-axis-arrow)">
+          <path d="M70 262 H535"/>
+          <path d="M70 262 V40"/>
+        </g>
+        <g fill="#52616b" font-size="18">
+          <text x="78" y="287">少ない</text><text x="514" y="287" text-anchor="end">多い</text>
+          <text x="298" y="320" text-anchor="middle" fill="#193a5c" font-size="21">AIの使用度</text>
+          <text x="28" y="156" text-anchor="middle" transform="rotate(-90 28 156)" fill="#193a5c" font-size="21">自分の能力</text>
+        </g>
+        <text x="80" y="21" fill="#52616b" font-size="16">AIなしで発揮できる力</text>
+        <path d="M90 215 Q296 -70 502 225" fill="none" stroke="url(#ai-use-curve-color)" stroke-width="5" stroke-linecap="round"/>
+        <text x="100" y="100" fill="#237d82" font-size="20">補助を得る</text>
+        <text x="390" y="95" fill="#a44e2c" font-size="20">任せすぎる</text>
+        <text x="298" y="49" text-anchor="middle" fill="#52616b" font-size="18">学習を助ける使い方</text>
+      </svg>
+      <figcaption>使用度が増えると伸び、任せすぎると下がる、という仮説。<br>実測値や、最適な使用量を示す図ではない。</figcaption>
+    </figure>
+  </div>
+  <p class="takeaway">身につけたい技能と、AIに任せる作業を意識して使い分けよう。</p>
+  <div class="footer"><span>授業で考えるための使い分けの提案。曲線は説明用の概念図。</span></div>
+</section>
+
+<section class="slide" aria-label="使用例：ヒントをもらう">
+  <div class="topline"><span>第３部・AIを用いた学習</span><span>4．使用例</span></div>
+  <h2>使用例：考えを伝えて、ヒントをもらう。</h2>
+  <p class="small muted" style="margin-bottom:16px">問4の第1象限の円環で、途中まで考えたとき。</p>
+  <blockquote class="prompt">
+    第1象限の円環 $D_4$ 上で、$1/(x^2+y^2)$ を積分したいです。<br>
+    極座標を使うと考えました。答えはまだ出さず、<br>
+    積分範囲と面積要素を確認する質問を、一つずつしてください。
+  </blockquote>
+  <p class="reply"><span class="accent">想定される質問：</span><br>「半径と角度は、それぞれどの範囲を動きますか。」</p>
+  <p class="takeaway">積分範囲と極座標での面積要素を紙に書いてから、続きを考える。</p>
+</section>
+
+<section class="slide" aria-label="使用例：途中式を点検する">
+  <div class="topline"><span>第３部・AIを用いた学習</span><span>4．使用例</span></div>
+  <h2>使用例：途中式を点検し、自分で直す。</h2>
+  <p class="small muted">問4で、次の途中式を書いたとする（誤りを含む）。</p>
+  <div class="math error-equation">$$\iint_{D_4}\frac{1}{x^2+y^2}\,dx\,dy=\int_0^{\pi/2}\int_1^2\frac{1}{r^2}\,dr\,d\theta$$</div>
+  <blockquote class="prompt">
+    誤りのある箇所と、その理由だけ教えてください。<br>
+    修正式と答えは、まだ示さないでください。
+  </blockquote>
+  <p class="reply small">指摘を配布資料と照合する。面積要素を確かめ、自分で修正する。</p>
+  <p class="takeaway">AIを閉じ、最初からもう一度解こう。</p>
 </section>
 
 <section class="slide" aria-label="AIを学習に使うときの注意">
@@ -586,7 +775,7 @@ window.MathJax = {
     </div>
     <div>
       <dt>読んだ後に解き直す</dt>
-      <dd>AIを閉じ、自分の言葉で理由を説明しながら、もう一度解く。</dd>
+      <dd>AIを閉じ、自分の言葉で理由を説明しながら解き直す。翌日に類題でも確かめる。</dd>
     </div>
   </dl>
   <div class="short-answer">
