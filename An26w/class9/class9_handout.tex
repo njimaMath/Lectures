@@ -59,7 +59,7 @@
 \newcommand{\exercises}{%
   {\color{accent}\hrule height 0.7pt}\vspace{3pt}%
   \topic{演習問題（6題）}%
-  {\small 領域と積分範囲を確認し、計算過程も書こう。図を描くと範囲を読み取りやすい。}\par}
+  {\small 基本は1〜3、中級は4〜5、発展は6。必要に応じて投影領域を図に描こう。}\par}
 \tikzset{
   handout diagram/.style={>={Stealth[length=3.2pt,width=3.2pt]},line join=round,
     every node/.style={font=\scriptsize,text=ink}},
@@ -73,8 +73,8 @@
 \setlength{\abovedisplayskip}{4pt}
 \setlength{\belowdisplayskip}{4pt}
 \handout{9}{空間内の曲面と曲面積}
-\keybox{到達目標：接ベクトルの外積から曲面の面積要素を求め、投影領域上の積分に直せる。
-傾き・折れ目・座標表示の退化を図で区別しよう。}
+
+\keybox{到達目標\quad 曲面の面積を求める。}
 
 \topic{外積と平行四辺形の面積}
 $\vec a=(a_1,a_2,a_3)$、$\vec b=(b_1,b_2,b_3)$ に対し
@@ -88,7 +88,7 @@ $$
  \qquad
  \operatorname{Area}(\text{平行四辺形})=|\vec a\times\vec b|.
 $$
-三角形の面積は、この半分である。
+
 
 
 \par\vspace{2pt}\noindent
@@ -105,29 +105,40 @@ $$
 \par\vspace{2pt}
 
 \topic{グラフで与えられる曲面}
-有界な積分可能領域 $D$ の近傍で $f$ が $C^1$ 級とする。
-曲面を $S=\{(x,y,f(x,y)):(x,y)\in D\}$ と表すと、接ベクトルは
+$xy$ 平面上に有界な積分可能領域 $D$ をとり、その上に定義された関数 $f$ を考える。
+各点 $(x,y)\in D$ に高さ $z=f(x,y)$ を対応させると、得られる空間内の点全体が曲面 $S$ になる:
 $$
- \vec r_x=(1,0,f_x),\qquad \vec r_y=(0,1,f_y),\qquad
- \vec r_x\times\vec r_y=(-f_x,-f_y,1).
+ S=\{(x,y,f(x,y))\mid (x,y)\in D\}.
 $$
-微小領域の像を接平面上の平行四辺形で近似すると
-$$
- dS=\sqrt{1+f_x^2+f_y^2}\,dx\,dy,\qquad
- \operatorname{Area}(S)=\iint_D\sqrt{1+f_x^2+f_y^2}\,dx\,dy.
-$$
-曲面の面積は、$xy$ 平面への投影面積に局所的な傾きの効果を掛けたものになる。
+このとき、$D$ は $S$ を $xy$ 平面に投影した領域である。
+例えば $D=[0,1]^2$、$f(x,y)=x^2+y^2$ のとき、$S$ は単位正方形の上の放物面の一部で、$(1,1)$ には曲面上の点 $(1,1,2)$ が対応する。
 
-
-\topic{リーマン和による面積要素の見方}
-辺の差を $(\Delta x,0,\delta_x f)$、$(0,\Delta y,\delta_y f)$ と近似すると
+\topic{曲面積の公式}
+ここでは $f$ が $D$ の近傍で $C^1$ 級であるとする。
+$x$ と $y$ に関する偏微分をそれぞれ $\partial_x f,\partial_y f$ と書くと、面積要素 $dS$ と曲面 $S$ の面積は次の式で与えられる。
 $$
- \Delta S\approx\Delta x\Delta y
+ dS=\sqrt{1+(\partial_x f)^2+(\partial_y f)^2}\,dx\,dy,\qquad
+ \operatorname{Area}(S)=\iint_D\sqrt{1+(\partial_x f)^2+(\partial_y f)^2}\,dx\,dy.
+$$
+平方根の因子が、各点での傾きによる面積の倍率を表す。
+この倍率は $1$ 以上なので、$S$ の面積は投影領域 $D$ の面積以上になる。
+
+\topic{リーマン和による曲面積の解釈}
+$D$ が長方形の場合を考え、幅 $\Delta x$、高さ $\Delta y$ の小長方形に分ける。
+左下の点 $(x_i,y_j)$ から $x$ 方向と $y$ 方向にそれぞれ一辺分進んだときの高さの変化を $\delta_x f,\delta_y f$ とする。
+曲面片の面積 $\Delta S$ を、辺 $\vec a=(\Delta x,0,\delta_x f)$、$\vec b=(0,\Delta y,\delta_y f)$ が張る平行四辺形の面積で近似すると
+$$
+ \Delta S\approx |\vec a\times\vec b|=\Delta x\Delta y
  \sqrt{1+\left(\frac{\delta_xf}{\Delta x}\right)^2
           +\left(\frac{\delta_yf}{\Delta y}\right)^2}.
 $$
-細分極限で差商が偏微分に近づき、上の曲面積公式になる。
-特に $dS\ge dx\,dy$ なので、グラフの面積は投影面積以上である。
+分割を細かくすると差商は偏微分に近づく。各曲面片の面積を足す操作は、曲面積の公式の重積分を近似する次のリーマン和に対応する。
+$$
+ \sum_{i,j}\sqrt{1+\bigl[\partial_x f(x_i,y_j)\bigr]^2
+                  +\bigl[\partial_y f(x_i,y_j)\bigr]^2}\,\Delta x\Delta y
+ \ \longrightarrow\ \operatorname{Area}(S)
+ \qquad(\Delta x,\Delta y\to0).
+$$
 
 
 \par\vspace{2pt}\noindent
@@ -140,8 +151,8 @@ $$
  \draw[axis] (0,0,0) -- (3.1,0,0) node[right] {$x$};
  \draw[axis] (0,0,0) -- (0,2.5,0) node[right] {$y$};
  \draw[axis] (0,0,0) -- (0,0,2.5) node[above] {$z$};
- \node[below] at (1.2,0,0) {$dx\,dy$};
- \node[above] at (1.2,0.9,1.55) {$dS$};
+ \node[below] at (1.2,0,0) {$\Delta x\,\Delta y$};
+ \node[above] at (1.2,0.9,1.55) {$\Delta S$};
 \end{tikzpicture}\par
 {\small\color{muted}傾いた曲面片は、その投影より面積が大きい}\par
 \end{minipage}\hfill
@@ -151,22 +162,24 @@ $$
  \foreach \t in {0.25,0.5,0.75}{
   \draw[accent!50] (2.4*\t,0.4*\t) -- ({2.4*\t+0.7},{0.4*\t+1.6});
   \draw[accent!50] (0.7*\t,1.6*\t) -- ({0.7*\t+2.4},{1.6*\t+0.4});}
- \draw[->,ink] (0,0) -- (2.4,0.4) node[midway,below] {$\vec r_x\,dx$};
- \draw[->,ink] (0,0) -- (0.7,1.6) node[midway,left] {$\vec r_y\,dy$};
- \node[above] at (1.9,2.1) {接平面上の近似};
+ \draw[->,ink] (0,0) -- (2.4,0.4) node[midway,below] {$\vec a$};
+ \draw[->,ink] (0,0) -- (0.7,1.6) node[midway,left] {$\vec b$};
+ \node[above] at (1.9,2.1) {平行四辺形で近似};
 \end{tikzpicture}\par
-{\small\color{muted}$dS=|\vec r_x\times\vec r_y|\,dx\,dy$}\par
+{\small\color{muted}$\Delta S\approx|\vec a\times\vec b|$}\par
 \end{minipage}
 \par\vspace{2pt}
 
 \newpage
-% Keep the remaining summary in the upper half of page 2.
+% 2ページ目の上半分に例題とまとめを置く。
 \noindent\begin{minipage}[b][\dimexpr0.5\textheight-\parskip\relax][t]{\linewidth}
-\topic{例：平面と放物面}
+\topic{計算例}
+\examplelabel{平面片の面積。}
 平面 $z=ax+by+c$ の $D$ 上の部分では
 $$
  \operatorname{Area}(S)=\sqrt{1+a^2+b^2}\,\operatorname{Area}(D).
 $$
+\examplelabel{放物面の面積。}
 放物面 $z=x^2+y^2$、$x^2+y^2\le R^2$（$R>0$）では
 $$
  \begin{aligned}
@@ -177,15 +190,18 @@ $$
 $$
 
 
-\topic{滑らかでない点と表示の選び方}
-折れ目のあるグラフは、滑らかな部分に分けて面積を足す。
-面積0の境界線は積分値に影響しない。
-球面など1枚のグラフで表せない曲面は、複数の部分に分けるか媒介変数表示を用いる。
-\keybox{曲面積を計算する前に、偏微分と投影領域を確認する。$dx\,dy$ と $dS$ を取り違えない。}
+\examplelabel{折れ目のある曲面。}
+$z=|x+y|$ のうち、$(x,y)\in[-1,1]^2$ の部分の面積を求めよう。
+折れ目に対応する対角線 $x+y=0$ で投影領域を分けると、面積がそれぞれ $2$ の三角形になる。
+各三角形の上では $z=x+y$ または $z=-x-y$ であり、どちらも面積要素は $\sqrt3\,dx\,dy$ である。
+したがって、曲面全体の面積は
+$$
+ \sqrt3\cdot2+\sqrt3\cdot2=4\sqrt3.
+$$
 
-\par\vspace{2pt}\noindent
+\par\vfill\noindent
 \begin{minipage}[b]{0.48\linewidth}\centering
-\begin{tikzpicture}[handout diagram,x=0.85cm,y=0.65cm]
+\begin{tikzpicture}[handout diagram,x=1.15cm,y=1.05cm]
 \fill[soft] (0,0) -- plot[domain=0:1.5,samples=45] (\x,{\x*\x}) -- (1.5,0) -- cycle;
  \draw[accent,semithick] plot[domain=-1.5:1.5,samples=60] (\x,{\x*\x});
  \draw[axis] (-1.8,0) -- (1.95,0) node[right] {$x$};
@@ -196,7 +212,7 @@ $$
 {\small\color{muted}放物面の断面 $y=0$：$z=x^2$}\par
 \end{minipage}\hfill
 \begin{minipage}[b]{0.48\linewidth}\centering
-\begin{tikzpicture}[handout diagram,x=0.75cm,y=0.65cm]
+\begin{tikzpicture}[handout diagram,x=1.05cm,y=1.05cm]
 \draw[axis] (-1.9,0) -- (1.95,0) node[right] {$s=x+y$};
  \draw[axis] (0,0) -- (0,2.5) node[above] {$z$};
  \draw[accent,semithick] (-1.7,1.7) -- (0,0) -- (1.7,1.7);
@@ -204,31 +220,33 @@ $$
  \node[above right] at (0.85,0.85) {$z=s$};
  \node[below] at (0,-0.1) {折れ目で分ける};
 \end{tikzpicture}\par
-{\small\color{muted}$z=|x+y|$ は2枚の平面に分ける}\par
+{\small\color{muted}$z=|x+y|$ は折れ目で2枚の平面片に分かれる}\par
 \end{minipage}
-\par\vspace{2pt}
+\par\vfill
+\keybox{まとめ\quad グラフの曲面積は、面積要素 $dS=\sqrt{1+(\partial_x f)^2+(\partial_y f)^2}\,dx\,dy$ を投影領域上で積分して求める。}
+\vspace{8mm}
 
 \end{minipage}\par\nointerlineskip
 % 2ページ目の下半分に演習問題と書き込み用の余白を置く。
 \noindent\begin{minipage}[b][0.5\textheight][t]{\linewidth}
 \exercises
 \begin{problems}
-\item $\vec a=(1,0,1)$、$\vec b=(0,1,1)$ の外積を求め、両者が張る平行四辺形と三角形の面積を求めよ。
+\item $O=(0,0,0)$、$A=(0,2,0)$、$B=(0,1,1)$ とする。外積を用いて三角形 $OAB$ の面積を求めよ。また、$xy$ 平面に投影するとどのような図形になるか。
 \problemspace
 
-\item $z=2x-y$、$(x,y)\in[0,1]\times[0,2]$ で表される曲面の面積を求めよ。
+\item 平面 $z=2-x-y$ のうち $x,y,z\ge0$ を満たす部分を考える。$xy$ 平面への投影領域を図に描き、この平面片の面積を求めよ。
 \problemspace
 
-\item $z=x^2+y^2$、$x^2+y^2\le1$ で表される曲面の面積を、極座標を用いて求めよ。
+\item 曲面 $z=xy$ の面積要素 $dS$ を求めよ。$(x,y)=(0,0)$ と $(1,0)$ のそれぞれで、投影面積に対する倍率 $dS/(dx\,dy)$ はいくつか。
 \problemspace
 
-\item $z=xy$、$(x,y)\in[0,1]^2$ の曲面積を重積分で表せ。さらに、その面積が1以上 $\sqrt3$ 以下であることを示せ。
+\item $z=\max\{0,x+y-1\}$、$0\le x,y\le1$ で表される曲面の面積を求めよ。水平な部分と傾いた部分の境目を $xy$ 平面上に描こう。
 \problemspace
 
-\item $z=|x+y|$、$(x,y)\in[-1,1]^2$ の面積を、領域を分割して求めよ。折れ目があることをどう扱ったか述べよ。
+\item 円すい面 $z=2\sqrt{x^2+y^2}$ のうち $1\le x^2+y^2\le4$ を満たす部分の面積を求めよ。面積要素 $dS$ を求めるとき、偏微分の二乗和を先に整理しよう。
 \problemspace
 
-\item 半径 $R>0$ の上半球を $z=\sqrt{R^2-x^2-y^2}$ と表す。まず $x^2+y^2\le b^2$（$0<b<R$）の部分の面積を求め、$b\uparrow R$ の極限で上半球の面積を求めよ。
+\item 半径 $R>0$ の球面 $x^2+y^2+z^2=R^2$ のうち、$a\le z\le b$（$0<a<b<R$）の部分の面積を求めよ。$R$ を固定すると、面積は高さの差 $b-a$ だけで決まることを示せ。
 \problemspace
 \end{problems}
 \end{minipage}
