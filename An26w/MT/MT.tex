@@ -1,53 +1,54 @@
 \RequirePackage{iftex}
 \ifPDFTeX
-\documentclass[a4paper,11pt]{article}
-\usepackage[hmargin=14mm,vmargin=14mm]{geometry}
+\documentclass[a4paper,12pt]{article}
+\usepackage[hmargin=15mm,vmargin=18mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{CJKutf8}
 \else
-\documentclass[a4paper,11pt]{jsarticle}
-\usepackage[dvipdfmx,hmargin=14mm,vmargin=14mm]{geometry}
+\documentclass[a4paper,12pt]{jsarticle}
+\usepackage[dvipdfmx,hmargin=15mm,vmargin=18mm]{geometry}
 \fi
 \usepackage{amsmath,amssymb}
+\usepackage{tikz}
 
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.35em}
+\setlength{\parskip}{0.2em}
+
+\newcommand{\ans}[1]{\par\vspace{0.8em}\noindent{\large 問題 #1}\quad}
 
 \begin{document}
 \ifPDFTeX
-\providecommand{\inhibitglue}{}
 \begin{CJK}{UTF8}{min}
 \fi
 
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt minus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt minus 1pt}
+
 \newcommand{\problem}[2]{%
   \par
-  \ifnum#1>1\relax
-    \addvspace{0.6\baselineskip}%
-  \fi
+  \addvspace{0.35\baselineskip}%
   \noindent\mbox{問題 #1（#2点）}\enspace\ignorespaces
 }
 
-\begin{center}
-{\Large  中間試験}\\[0.4em]
-\end{center}
-
-全10問、各10点、合計100点。問題9と問題10では、各小問の解答内容に応じて部分点を与える。\\
+全10問、各10点、合計100点。問題10では、各小問の解答内容に応じて部分点を与える。
 
 \problem{1}{10}
-$x>0$ に対して、$\arctan x+\arctan(1/x)$ が $x$ によらず一定であることを示せ。
+$x\in (0,1)$ に対して、$\arcsin x+\arccos(x)$ が $x$ によらず一定であることを示せ。
 
 \problem{2}{10}
 次の不定積分を求めよ。
 $$
-\int\frac{x+5}{x^2+4x+3}\,dx
+\int\frac{x+5}{x^2+3x+2}\,dx
 $$
 
 \problem{3}{10}
-長方形 $K=[0,2]\times[0,1]$ の各辺を $n$ 等分する。各小長方形の右上の頂点での $f(x,y)=xy$ の値を用いて、区分求積の式を $n$ で表せ。$n\to\infty$ のときの極限を計算し、$\iint_K xy\,dx\,dy$ の値を求めよ。
+長方形 $K=[0,2]\times[0,1]$ の各辺を $n$ 等分する。各小長方形の右上の頂点での $f(x,y)=y$ の値を用いて、区分求積の式を $n$ で表せ。$n\to\infty$ のときの極限を計算し、$\iint_K y\,dx\,dy$ の値を求めよ。
 
 \problem{4}{10}
-長方形 $D=[0,1]\times[0,2]$ 上の重積分 $\displaystyle\iint_D (x+y)\,dx\,dy$ を求めよ。
+長方形 $D=[0,2]\times[-1,1]$ 上の重積分 $\displaystyle\iint_D (x+y)\,dx\,dy$ を求めよ。
 
 \problem{5}{10}
 次の積分を求めよ。
@@ -56,21 +57,20 @@ $$
 $$
 
 \problem{6}{10}
-次の広義積分の値を求めよ。 $$\displaystyle\int_1^\infty\frac{dx}{(x+1)^{3/2}}.$$
+次の広義積分の値を求めよ。 $$\displaystyle\int_0^\infty\frac{dx}{(x+1)^{5/2}}.$$
 
 \problem{7}{10}
-領域 $D=\{(x,y):0\le x+y\le 2,\ 0\le x-y\le 3\}$ を考える。$u=x+y$、$v=x-y$ とおき、$x$ と $y$ を $u,v$ で表せ。この変換 $T(u,v)=(x,y)$ のヤコビアン $J_T=\frac{\partial(x,y)}{\partial(u,v)}$ を求め、変数変換により $\iint_D(x+y)(x-y)\,dx\,dy$ を計算せよ。
+領域 $D=\{(x,y):0\le x+y\le 2,\ 0\le x-y\le 3\}$ を考える。$u=x+y$、$v=x-y$ とおき、$x$ と $y$ を $u,v$ で表せ。この変換 $T(u,v)=(x,y)$ のヤコビアン $J_T=\frac{\partial(x,y)}{\partial(u,v)}$ を求め、変数変換により $\iint_D(x^2-y^2)\,dx\,dy$ を計算せよ。
 
 \problem{8}{10}
 次の三重積分を計算せよ。
 $$
-\int_0^1\int_0^1\int_0^2 (x+y+z)\,dz\,dy\,dx
+\int_0^1\int_0^1\int_{-1}^1 (x+y\, z^2)\,dz\,dy\,dx
 $$
 
 \problem{9}{10}
-$xy$ 平面上の領域 $$D=\{(x,y):x,y>0,\ 1\le xy\le 4,\ 1\le x/y\le 4\}$$ を考える。
-\par (1)\enspace 領域 $D$ を $xy$ 平面上に図示せよ。
-\par (2)\enspace $I=\iint_D(x^2+y^2)\,dx\,dy$ を求めよ。
+領域 $D=\{(x,y)|~x> 0,\,y> 0,\,x^2+y^2\leq 1\}$ について, 次の重積分を求めよ:
+$$\iint_D \frac{x}{x+y} dx\,dy.$$
 
 \problem{10}{10}
 半径 $R=6$ の円形のピザにチーズが偏って載っている。
@@ -100,6 +100,7 @@ $$
 f(x,y)=1+\frac{x}{12}+\frac{y}{18}
 $$
 とする。
+
 このとき、ピザの面積とチーズの質量を同時に二等分する直線の方程式を
 すべて求めよ。
 \ifPDFTeX

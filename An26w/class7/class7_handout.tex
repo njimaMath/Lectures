@@ -55,11 +55,18 @@
 
 
 \newcommand{\examplelabel}[1]{{\sffamily\mdseries\color{ink}#1}}
-\newcommand{\problemspace}{\par\vspace{5mm}}
+\newcommand{\problemspace}{\par\vspace{3mm}}
 \newcommand{\exercises}{%
   {\color{accent}\hrule height 0.7pt}\vspace{3pt}%
   \topic{演習問題（6題）}%
-  {\small 積分範囲と計算過程を書こう。体積の割合や重心の位置にも注目しよう。}\par}
+  {\small 図を参考に積分範囲を決め、計算過程を書こう。}\par}
+\newcommand{\illustratedproblem}[2]{%
+  \begin{minipage}[t]{0.75\linewidth}
+    #1%
+  \end{minipage}\hfill
+  \makebox[0.23\linewidth][c]{%
+    \raisebox{\dimexpr\ht\strutbox-\height\relax}{#2}}%
+  \problemspace}
 \tikzset{
   handout diagram/.style={>={Stealth[length=3.2pt,width=3.2pt]},line join=round,
     every node/.style={font=\scriptsize,text=ink}},
@@ -296,26 +303,118 @@ $$
 \noindent\begin{minipage}[b][0.5\textheight][t]{\linewidth}
 \exercises
 \begin{problems}
-\item 底面が正方形で、天井が傾いた立体
-$V=\{(x,y,z):0\le x,y\le1,\ 0\le z\le1+x\}$ の体積を重積分で求めよ。
-\problemspace
+\item \illustratedproblem{%
+  底面が正方形で、上面が傾いた立体\\
+  $V=\{(x,y,z):0\le x,y\le1,\ 0\le z\le1+x\}$ の体積を重積分で求めよ。%
+}{%
+  \begin{tikzpicture}[handout diagram,
+    x={(10mm,-1.7mm)},y={(-5.2mm,3.1mm)},z={(0mm,5.2mm)}]
+    \draw[axis] (0,0,0) -- (0,0,2.52) node[above,inner sep=1pt] {$z$};
+    \path[region,fill=accent!23!soft]
+      (0,0,0) -- (0,1,0) -- (0,1,1) -- (0,0,1) -- cycle;
+    \path[region,fill=accent!11!soft]
+      (0,0,0) -- (1,0,0) -- (1,0,2) -- (0,0,1) -- cycle;
+    \path[region]
+      (0,0,1) -- (1,0,2) -- (1,1,2) -- (0,1,1) -- cycle;
+    \draw[axis] (1,0,0) -- (1.43,0,0) node[right,inner sep=1pt] {$x$};
+    \draw[axis] (0,1,0) -- (0,1.43,0) node[left,inner sep=1pt] {$y$};
+    \node[right,inner sep=1pt] at (1.06,0,2.22) {$z=1+x$};
+  \end{tikzpicture}%
+}
 
-\item 丸い山の形をした立体
-$V=\{(x,y,z):x^2+y^2\le1,\ 0\le z\le1-x^2-y^2\}$ の体積を求めよ。
-半径1・高さ1の円柱の体積の何倍か。
-\problemspace
+\item \illustratedproblem{%
+  立体を $V=\{(x,y,z):x^2+y^2\le1,\ 0\le z\le1-x^2-y^2\}$ とする。\\
+  円柱座標で体積を求めよ。半径1・高さ1の円柱の体積の何倍か。%
+}{%
+  \begin{tikzpicture}[handout diagram,
+    x={(9.2mm,0mm)},y={(0mm,3mm)},z={(0mm,8mm)}]
+    % 比較する円柱は放物面と同じ底面と高さをもつ。
+    \draw[guide] (-1,0,0) -- (-1,0,1) (1,0,0) -- (1,0,1);
+    \draw[guide] plot[domain=0:360,samples=49,variable=\azimuth]
+      ({cos(\azimuth)},{sin(\azimuth)},1) -- cycle;
+    % 投影での高さ 3y+8z は、各 x で y=3/16 または底円の縁で最大になる。
+    \path[region] (1,0,0)
+      -- plot[domain=0:180,samples=61,variable=\azimuth]
+        ({cos(\azimuth)},{min(sin(\azimuth),3/16)},
+          {sin(\azimuth)^2-min(sin(\azimuth),3/16)^2})
+      -- plot[domain=180:360,samples=49,variable=\azimuth]
+        ({cos(\azimuth)},{sin(\azimuth)},0)
+      -- cycle;
+    % 手前側の水平断面と母線で曲面の奥行きを示す。
+    \foreach \ringradius in {0.42,0.72}{
+      \draw[accent!65!soft,thin]
+        plot[domain=180:360,samples=25,variable=\azimuth]
+        ({\ringradius*cos(\azimuth)},{\ringradius*sin(\azimuth)},{1-\ringradius^2});
+    }
+    \foreach \azimuth in {225,315}{
+      \draw[accent!65!soft,thin]
+        plot[domain=0:1,samples=17,variable=\radial]
+        ({\radial*cos(\azimuth)},{\radial*sin(\azimuth)},{1-\radial^2});
+    }
+    \draw[axis] (0,0,1) -- (0,0,1.56) node[above,inner sep=1pt] {$z$};
+    \node[right,inner sep=2pt] at (1,0,0.78) {円柱};
+  \end{tikzpicture}%
+}
 
 \item 円すい $V=\{(x,y,z):x^2+y^2\le1,\ 0\le z\le1-\sqrt{x^2+y^2}\}$
 の体積を円柱座標で求めよ。問2の立体と比べ、どちらの体積が大きいか。
 \problemspace
 
-\item 円柱 $V=\{(x,y,z):x^2+y^2\le1,\ 0\le z\le1\}$ の密度を $\rho=1+z$ とする。
-質量 $M$ と重心の高さ $\overline z$ を求め、中央の高さ $1/2$ からのずれを計算せよ。
-\problemspace
+\item \illustratedproblem{%
+  円柱 $V=\{(x,y,z):x^2+y^2\le1,\ 0\le z\le1\}$ の密度を $\rho=1+z$ とする。\\
+  質量 $M$ と重心の高さ $\overline z$ を求め、中央の高さ $1/2$ からのずれを計算せよ。%
+}{%
+  \begin{tikzpicture}[handout diagram,x=7.7mm,y=10mm]
+    % 同じ高さの層を同じ色で塗り、上ほど濃くして密度の増加を示す。
+    \foreach \layer in {0,...,15}{
+      \pgfmathsetmacro{\lowerz}{\layer/16}
+      \pgfmathsetmacro{\upperz}{min(1,(\layer+1.08)/16)}
+      \pgfmathtruncatemacro{\densitytone}{3*\layer}
+      \path[fill=accent!\densitytone!soft] (-1,\lowerz)
+        arc[start angle=180,end angle=360,x radius=1,y radius=0.23]
+        -- (1,\upperz)
+        arc[start angle=0,end angle=-180,x radius=1,y radius=0.23] -- cycle;
+    }
+    \draw[accent,semithick] (-1,1) -- (-1,0)
+      arc[start angle=180,end angle=360,x radius=1,y radius=0.23] -- (1,1);
+    \path[region,fill=accent!45!soft] (0,1) ellipse[x radius=1,y radius=0.23];
+    \draw[guide] (-1.30,0.5) -- (-1,0.5)
+      arc[start angle=180,end angle=360,x radius=1,y radius=0.23];
+    \draw[guide] (-1.30,0) -- (-1,0) (-1.30,1) -- (-1,1);
+    \draw[axis] (-1.30,-0.04) -- (-1.30,1.31) node[above,inner sep=1pt] {$z$};
+    \node[left,inner sep=1pt] at (-1.30,0) {$0$};
+    \node[left,inner sep=1pt] at (-1.30,0.5) {$1/2$};
+    \node[left,inner sep=1pt] at (-1.30,1) {$1$};
+    \node[right,inner sep=2pt] at (1,0.80) {高密度};
+    \node[right,inner sep=2pt] at (1,0.20) {低密度};
+  \end{tikzpicture}%
+}
 
-\item 半径1の球から、同じ中心の半径 $1/2$ の球をくり抜く。
-残った部分の体積を球面座標で求めよ。もとの球の体積の何倍が残るか。
-\problemspace
+\item \illustratedproblem{%
+  半径1の球から、同じ中心の半径 $1/2$ の球をくり抜く。
+  残った部分の体積を球面座標で求めよ。もとの球の体積の何倍が残るか。%
+}{%
+  \begin{tikzpicture}[handout diagram,x=8mm,y=8mm]
+    \shade[inner color=soft,outer color=accent!30!soft] (0,0) circle[radius=1];
+    \draw[accent,semithick] (0,0) circle[radius=1];
+    % 手前上側の四分の一を除き、互いに直交する切断面と空洞を見せる。
+    \shade[top color=accent!50!soft,bottom color=accent!15!soft] (0.5,0)
+      arc[start angle=0,end angle=180,x radius=0.5,y radius=0.4]
+      arc[start angle=180,end angle=360,x radius=0.5,y radius=0.3] -- cycle;
+    \path[region] (1,0)
+      arc[start angle=0,end angle=180,x radius=1,y radius=0.8]
+      -- (-0.5,0) arc[start angle=180,end angle=0,x radius=0.5,y radius=0.4] -- cycle;
+    \path[region,fill=accent!22!soft] (-1,0)
+      arc[start angle=180,end angle=360,x radius=1,y radius=0.6]
+      -- (0.5,0) arc[start angle=0,end angle=-180,x radius=0.5,y radius=0.3] -- cycle;
+    \draw[axis] (0,0) -- (1.30,0) node[right,inner sep=1pt] {$s$};
+    \draw[guide] (0.5,0) -- (0.5,1.04) node[above,inner sep=1pt] {$1/2$};
+    \fill[ink] (0,0) circle[radius=0.65pt]
+      (0.5,0) circle[radius=0.65pt] (1,0) circle[radius=0.65pt];
+    \node[below right,inner sep=1pt] at (1,0) {$1$};
+    \node[right,inner sep=2pt] at (0.92,-0.75) {切り欠き図};
+  \end{tikzpicture}%
+}
 
 \item 球 $V=\{(x,y,z):x^2+y^2+z^2\le1\}$ の密度を $\rho=x^2+y^2+z^2$ とする。
 質量を球面座標で求めよ。同じ球で密度が一様に1の場合の質量の何倍か。

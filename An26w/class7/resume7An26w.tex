@@ -58,11 +58,18 @@
 
 
 \newcommand{\examplelabel}[1]{{\sffamily\mdseries\color{ink}#1}}
-\newcommand{\problemspace}{\par\vspace{5mm}}
+\newcommand{\problemspace}{\par\vspace{3mm}}
 \newcommand{\exercises}{%
   {\color{accent}\hrule height 0.7pt}\vspace{3pt}%
   \topic{演習問題（6題）}%
-  {\small 積分範囲と計算過程を書こう。体積の割合や重心の位置にも注目しよう。}\par}
+  {\small 図を参考に積分範囲を決め、計算過程を書こう。}\par}
+\newcommand{\illustratedproblem}[2]{%
+  \begin{minipage}[t]{0.75\linewidth}
+    #1%
+  \end{minipage}\hfill
+  \makebox[0.23\linewidth][c]{%
+    \raisebox{\dimexpr\ht\strutbox-\height\relax}{#2}}%
+  \problemspace}
 \tikzset{
   handout diagram/.style={>={Stealth[length=3.2pt,width=3.2pt]},line join=round,
     every node/.style={font=\scriptsize,text=ink}},
@@ -140,8 +147,7 @@ $$
 
 \clearpage
 \handout{7}{重積分の応用：体積と質量}
-\keybox{到達目標：立体の投影領域と上下の境界から積分を設定し、体積・質量・重心を求められる。
-密度の変化と座標変換の両方を積分式に反映しよう。}
+\keybox{到達目標：体積・質量・重心を求められる。}
 
 \topic{上下のグラフに挟まれた立体の体積}
 $D\subset\mathbb R^2$ を有界な積分可能領域、$\phi,\psi$ を $D$ 上の連続関数、$\phi\le\psi$ とし
@@ -158,18 +164,63 @@ $$
 
 \par\vspace{2pt}\noindent
 \begin{minipage}[b]{0.48\linewidth}\centering
-\begin{tikzpicture}[handout diagram,x=1cm,y=0.8cm]
-\path[region] (0,0.5) -- (3,0.85) -- (3,2.55) -- (0,2) -- cycle;
- \draw[accent] (0,2) .. controls (1,2.25) and (2,2.35) .. (3,2.55);
- \draw[slice,<->] (1.6,0.72) -- (1.6,2.3);
- \node[right] at (1.7,1.5) {$\psi-\phi$};
- \draw[guide] (1.6,0) -- (1.6,0.72);
- \draw[axis] (0,0) -- (3.6,0) node[right] {底面の位置};
- \draw[axis] (0,0) -- (0,3) node[above] {$z$};
- \node[above] at (2.7,2.55) {$z=\psi$};
- \node[below] at (2.7,0.8) {$z=\phi$};
+\begin{tikzpicture}[handout diagram,
+  x={(0.95cm,-0.10cm)},y={(0.48cm,0.25cm)},z={(0cm,0.77cm)}]
+ % 投影領域と座標軸を、立体より奥に描く。
+ \draw[axis] (0,0,0) -- (4.8,0,0) node[right] {$x$};
+ \draw[axis] (0,0,0) -- (0,3.2,0);
+ \draw[axis] (0,0,0) -- (0,0,3.9) node[above] {$z$};
+ \path[fill=soft,draw=muted,densely dashed,thin]
+   (0.35,0.3,0) -- (3.65,0.3,0) -- (3.65,2.55,0)
+   -- (0.35,2.55,0) -- cycle;
+ \node at (1.1,1.25,0) {$D$};
+ \foreach \u/\v/\h in {0.35/0.3/0.65,3.65/0.3/0.9,3.65/2.55/1.1,0.35/2.55/0.8}{
+   \draw[guide] (\u,\v,0) -- (\u,\v,\h);}
+ % 下面と側面。曲線は一般のグラフを表す模式的な輪郭とする。
+ \path[fill=accent!9,draw=accent,semithick]
+   (0.35,0.3,0.65)
+   .. controls (0.9,0.3,0.45) and (1.5,0.3,0.45) .. (2.15,0.3,0.78)
+   .. controls (2.75,0.3,1.0) and (3.25,0.3,1.05) .. (3.65,0.3,0.9)
+   .. controls (3.65,1.0,0.8) and (3.65,1.9,0.85) .. (3.65,2.55,1.1)
+   .. controls (2.6,2.55,1.3) and (1.3,2.55,0.6) .. (0.35,2.55,0.8)
+   .. controls (0.35,1.8,0.95) and (0.35,0.9,0.8) .. cycle;
+ \path[fill=accent!13,draw=accent,semithick]
+   (3.65,0.3,0.9)
+   .. controls (3.65,1.0,0.8) and (3.65,1.9,0.85) .. (3.65,2.55,1.1)
+   -- (3.65,2.55,2.9)
+   .. controls (3.65,1.8,3.05) and (3.65,0.9,2.8) .. (3.65,0.3,2.6)
+   -- cycle;
+ \path[fill=accent!20,draw=accent,semithick]
+   (0.35,0.3,0.65)
+   .. controls (0.9,0.3,0.45) and (1.5,0.3,0.45) .. (2.15,0.3,0.78)
+   .. controls (2.75,0.3,1.0) and (3.25,0.3,1.05) .. (3.65,0.3,0.9)
+   -- (3.65,0.3,2.6)
+   .. controls (3.2,0.3,2.25) and (2.8,0.3,2.1) .. (2.15,0.3,2.35)
+   .. controls (1.5,0.3,2.6) and (0.9,0.3,2.65) .. (0.35,0.3,2.25)
+   -- cycle;
+ % 上面に曲線の網目を添え、曲面の奥行きを示す。
+ \path[region]
+   (0.35,0.3,2.25)
+   .. controls (0.9,0.3,2.65) and (1.5,0.3,2.6) .. (2.15,0.3,2.35)
+   .. controls (2.8,0.3,2.1) and (3.2,0.3,2.25) .. (3.65,0.3,2.6)
+   .. controls (3.65,0.9,2.8) and (3.65,1.8,3.05) .. (3.65,2.55,2.9)
+   .. controls (2.5,2.55,2.65) and (1.3,2.55,3.0) .. (0.35,2.55,2.45)
+   .. controls (0.35,1.8,2.8) and (0.35,0.9,2.55) .. cycle;
+ \draw[accent!55,thin] (2.15,0.3,2.35)
+   .. controls (2.15,1.0,2.6) and (2.15,1.9,2.9) .. (2.15,2.55,2.76);
+ \draw[accent!55,thin] (0.35,1.4,2.58)
+   .. controls (1.3,1.4,3.0) and (2.5,1.4,2.4) .. (3.65,1.4,2.91);
+ % 同じ底面の点から上下のグラフまでの高さを示す。
+ \draw[guide] (2.15,0.3,0) -- (2.15,0.3,0.78);
+ \fill[ink] (2.15,0.3,0) circle (0.8pt);
+ \node[below] at (2.15,0.3,0) {$(x,y)$};
+ \draw[accent,<->,line width=0.9pt] (2.15,0.3,0.78) -- (2.15,0.3,2.35)
+   node[midway,right,text=ink] {$\psi-\phi$};
+ \node[right] at (3.7,2.55,2.9) {$z=\psi(x,y)$};
+ \node[right] at (3.7,1.6,0.88) {$z=\phi(x,y)$};
+ \node[above left] at (0,0.8,0) {$y$};
 \end{tikzpicture}\par
-{\small\color{muted}柱の高さは「上面 $-$ 下面」（断面の模式図）}\par
+{\small\color{muted}2つの曲面に挟まれた立体（模式図）}\par
 \end{minipage}\hfill
 \begin{minipage}[b]{0.48\linewidth}\centering
 \begin{tikzpicture}[handout diagram,x=0.9cm,y=0.65cm]
@@ -211,20 +262,54 @@ $$
 
 \par\vspace{2pt}\noindent
 \begin{minipage}[b]{0.98\linewidth}\centering
-\begin{tikzpicture}[handout diagram,x=0.75cm,y=0.65cm]
-\foreach \z/\shade in {0/8,0.45/15,0.9/23,1.35/32}{
-  \filldraw[fill=accent!\shade,draw=accent] (0,\z) rectangle (2.6,{\z+0.45});}
- \draw[axis] (-0.4,0) -- (-0.4,2.4) node[above] {$z$};
- \draw[<->,ink] (2.9,0) -- (2.9,1.8) node[midway,right] {$H$};
- \node[right] at (3.4,1.5) {上ほど密度が大きい};
- \node[right] at (3.4,0.6) {各層で $dM=\rho\,dV$};
+\begin{tikzpicture}[handout diagram]
+ \colorlet{densitylow}{accent!30}
+ \colorlet{densityhigh}{ink}
+ \begin{scope}[x={(1cm,-0.12cm)},y={(0.50cm,0.32cm)},z={(0cm,0.95cm)}]
+  % 透明な立体の奥側と底面を先に描く。
+  \path[fill=soft!45] (0,0,0) -- (3.2,0,0) -- (3.2,2.2,0) -- (0,2.2,0) -- cycle;
+  \path[fill=soft!25] (0,2.2,0) -- (3.2,2.2,0) -- (3.2,2.2,2.7) -- (0,2.2,2.7) -- cycle;
+  \draw[guide] (0,0,0) -- (0,2.2,0) -- (3.2,2.2,0)
+    (0,2.2,0) -- (0,2.2,2.7);
+  \draw[axis] (-0.6,-0.35,0) -- (3.8,-0.35,0) node[right] {$x$};
+  \draw[axis] (-0.6,-0.35,0) -- (-0.6,0.65,0) node[above left] {$y$};
+  \draw[axis] (-0.6,-0.35,0) -- (-0.6,-0.35,3.1) node[above] {$z$};
+  % 各点を同じ質量とし、上ほど点を多く、色を濃くして密度の差を示す。
+  \foreach \k in {0,...,8}{
+   \pgfmathtruncatemacro{\pointcount}{10+10*\k}
+   \foreach \i in {1,...,\pointcount}{
+    \pgfmathsetmacro{\u}{0.12+2.96*mod(0.618034*\i+0.173205*\k,1)}
+    \pgfmathsetmacro{\v}{0.10+2.00*mod(0.414214*\i+0.271828*\k,1)}
+    \pgfmathsetmacro{\h}{0.15+0.30*\k+0.11*sin(137.508*\i+61*\k)}
+    \pgfmathtruncatemacro{\shade}{100*(\h/2.7)^1.2}
+    \fill[densityhigh!\shade!densitylow] (\u,\v,\h) circle (1.35pt);
+   }
+  }
+  % 手前の輪郭を重ね、点が立体の内部に分布する様子を示す。
+  \draw[accent!65,semithick]
+    (0,0,0) -- (3.2,0,0) -- (3.2,2.2,0) -- (3.2,2.2,2.7)
+    -- (0,2.2,2.7) -- (0,0,2.7) -- (3.2,0,2.7) -- (3.2,2.2,2.7)
+    (0,0,0) -- (0,0,2.7) (3.2,0,0) -- (3.2,0,2.7);
+ \end{scope}
+ % 右側には、同じ体積での質量の違いが読み取れる凡例を置く。
+ \begin{scope}[every node/.append style={font=\small}]
+  \node[anchor=west] at (5.2,3.25) {上ほど密度 $\rho$ が大きい例};
+  \shade[bottom color=densitylow,top color=densityhigh,draw=accent!50,thin]
+    (5.2,0.1) rectangle (5.55,2.85);
+  \node[anchor=west,text=ink] at (5.85,2.75) {高密度：濃い色・点が多い};
+  \node[anchor=west] at (5.85,2.3) {同じ体積に多くの質量};
+  \node[anchor=west] at (5.85,1.55) {各点は同じ質量を表す};
+  \node[anchor=west] at (5.85,1.05) {各層で $dM=\rho\,dV$};
+  \node[anchor=west,text=accent] at (5.85,0.5) {低密度：淡い色・点が少ない};
+  \node[anchor=west] at (5.85,0.05) {同じ体積に少ない質量};
+ \end{scope}
 \end{tikzpicture}\par
 {\small\color{muted}密度が変わると、同じ体積でも質量が変わる}\par
 \end{minipage}
 \par\vspace{2pt}
 
 \newpage
-% 2ページ目の上半分に授業要約の続きを置く。
+% 授業要約の2ページ目の上半分に、要約と例題の続きを置く。
 \noindent\begin{minipage}[b][\dimexpr0.5\textheight-\parskip\relax][t]{\linewidth}
 \topic{円柱座標と球面座標の体積要素}
 円柱座標 $x=r\cos\theta,\ y=r\sin\theta$ では
@@ -281,30 +366,122 @@ $$
 \par\vspace{2pt}
 
 \end{minipage}\par\nointerlineskip
-% 2ページ目の下半分に演習問題と書き込み用の余白を置く。
+% 授業要約の2ページ目の下半分に、演習問題と書き込み用の余白を置く。
 \noindent\begin{minipage}[b][0.5\textheight][t]{\linewidth}
 \exercises
 \begin{problems}
-\item 底面が正方形で、天井が傾いた立体
-$V=\{(x,y,z):0\le x,y\le1,\ 0\le z\le1+x\}$ の体積を重積分で求めよ。
-\problemspace
+\item \illustratedproblem{%
+  底面が正方形で、上面が傾いた立体\\
+  $V=\{(x,y,z):0\le x,y\le1,\ 0\le z\le1+x\}$ の体積を重積分で求めよ。%
+}{%
+  \begin{tikzpicture}[handout diagram,
+    x={(10mm,-1.7mm)},y={(-5.2mm,3.1mm)},z={(0mm,5.2mm)}]
+    \draw[axis] (0,0,0) -- (0,0,2.52) node[above,inner sep=1pt] {$z$};
+    \path[region,fill=accent!23!soft]
+      (0,0,0) -- (0,1,0) -- (0,1,1) -- (0,0,1) -- cycle;
+    \path[region,fill=accent!11!soft]
+      (0,0,0) -- (1,0,0) -- (1,0,2) -- (0,0,1) -- cycle;
+    \path[region]
+      (0,0,1) -- (1,0,2) -- (1,1,2) -- (0,1,1) -- cycle;
+    \draw[axis] (1,0,0) -- (1.43,0,0) node[right,inner sep=1pt] {$x$};
+    \draw[axis] (0,1,0) -- (0,1.43,0) node[left,inner sep=1pt] {$y$};
+    \node[right,inner sep=1pt] at (1.06,0,2.22) {$z=1+x$};
+  \end{tikzpicture}%
+}
 
-\item 丸い山の形をした立体
-$V=\{(x,y,z):x^2+y^2\le1,\ 0\le z\le1-x^2-y^2\}$ の体積を求めよ。
-半径1・高さ1の円柱の体積の何倍か。
-\problemspace
+\item \illustratedproblem{%
+  立体を $V=\{(x,y,z):x^2+y^2\le1,\ 0\le z\le1-x^2-y^2\}$ とする。\\
+  円柱座標で体積を求めよ。半径1・高さ1の円柱の体積の何倍か。%
+}{%
+  \begin{tikzpicture}[handout diagram,
+    x={(9.2mm,0mm)},y={(0mm,3mm)},z={(0mm,8mm)}]
+    % 比較する円柱は放物面と同じ底面と高さをもつ。
+    \draw[guide] (-1,0,0) -- (-1,0,1) (1,0,0) -- (1,0,1);
+    \draw[guide] plot[domain=0:360,samples=49,variable=\azimuth]
+      ({cos(\azimuth)},{sin(\azimuth)},1) -- cycle;
+    % 投影での高さ 3y+8z は、各 x で y=3/16 または底円の縁で最大になる。
+    \path[region] (1,0,0)
+      -- plot[domain=0:180,samples=61,variable=\azimuth]
+        ({cos(\azimuth)},{min(sin(\azimuth),3/16)},
+          {sin(\azimuth)^2-min(sin(\azimuth),3/16)^2})
+      -- plot[domain=180:360,samples=49,variable=\azimuth]
+        ({cos(\azimuth)},{sin(\azimuth)},0)
+      -- cycle;
+    % 手前側の水平断面と母線で曲面の奥行きを示す。
+    \foreach \ringradius in {0.42,0.72}{
+      \draw[accent!65!soft,thin]
+        plot[domain=180:360,samples=25,variable=\azimuth]
+        ({\ringradius*cos(\azimuth)},{\ringradius*sin(\azimuth)},{1-\ringradius^2});
+    }
+    \foreach \azimuth in {225,315}{
+      \draw[accent!65!soft,thin]
+        plot[domain=0:1,samples=17,variable=\radial]
+        ({\radial*cos(\azimuth)},{\radial*sin(\azimuth)},{1-\radial^2});
+    }
+    \draw[axis] (0,0,1) -- (0,0,1.56) node[above,inner sep=1pt] {$z$};
+    \node[right,inner sep=2pt] at (1,0,0.78) {円柱};
+  \end{tikzpicture}%
+}
 
 \item 円すい $V=\{(x,y,z):x^2+y^2\le1,\ 0\le z\le1-\sqrt{x^2+y^2}\}$
 の体積を円柱座標で求めよ。問2の立体と比べ、どちらの体積が大きいか。
 \problemspace
 
-\item 円柱 $V=\{(x,y,z):x^2+y^2\le1,\ 0\le z\le1\}$ の密度を $\rho=1+z$ とする。
-質量 $M$ と重心の高さ $\overline z$ を求め、中央の高さ $1/2$ からのずれを計算せよ。
-\problemspace
+\item \illustratedproblem{%
+  円柱 $V=\{(x,y,z):x^2+y^2\le1,\ 0\le z\le1\}$ の密度を $\rho=1+z$ とする。\\
+  質量 $M$ と重心の高さ $\overline z$ を求め、中央の高さ $1/2$ からのずれを計算せよ。%
+}{%
+  \begin{tikzpicture}[handout diagram,x=7.7mm,y=10mm]
+    % 同じ高さの層を同じ色で塗り、上ほど濃くして密度の増加を示す。
+    \foreach \layer in {0,...,15}{
+      \pgfmathsetmacro{\lowerz}{\layer/16}
+      \pgfmathsetmacro{\upperz}{min(1,(\layer+1.08)/16)}
+      \pgfmathtruncatemacro{\densitytone}{3*\layer}
+      \path[fill=accent!\densitytone!soft] (-1,\lowerz)
+        arc[start angle=180,end angle=360,x radius=1,y radius=0.23]
+        -- (1,\upperz)
+        arc[start angle=0,end angle=-180,x radius=1,y radius=0.23] -- cycle;
+    }
+    \draw[accent,semithick] (-1,1) -- (-1,0)
+      arc[start angle=180,end angle=360,x radius=1,y radius=0.23] -- (1,1);
+    \path[region,fill=accent!45!soft] (0,1) ellipse[x radius=1,y radius=0.23];
+    \draw[guide] (-1.30,0.5) -- (-1,0.5)
+      arc[start angle=180,end angle=360,x radius=1,y radius=0.23];
+    \draw[guide] (-1.30,0) -- (-1,0) (-1.30,1) -- (-1,1);
+    \draw[axis] (-1.30,-0.04) -- (-1.30,1.31) node[above,inner sep=1pt] {$z$};
+    \node[left,inner sep=1pt] at (-1.30,0) {$0$};
+    \node[left,inner sep=1pt] at (-1.30,0.5) {$1/2$};
+    \node[left,inner sep=1pt] at (-1.30,1) {$1$};
+    \node[right,inner sep=2pt] at (1,0.80) {高密度};
+    \node[right,inner sep=2pt] at (1,0.20) {低密度};
+  \end{tikzpicture}%
+}
 
-\item 半径1の球から、同じ中心の半径 $1/2$ の球をくり抜く。
-残った部分の体積を球面座標で求めよ。もとの球の体積の何倍が残るか。
-\problemspace
+\item \illustratedproblem{%
+  半径1の球から、同じ中心の半径 $1/2$ の球をくり抜く。
+  残った部分の体積を球面座標で求めよ。もとの球の体積の何倍が残るか。%
+}{%
+  \begin{tikzpicture}[handout diagram,x=8mm,y=8mm]
+    \shade[inner color=soft,outer color=accent!30!soft] (0,0) circle[radius=1];
+    \draw[accent,semithick] (0,0) circle[radius=1];
+    % 手前上側の四分の一を除き、互いに直交する切断面と空洞を見せる。
+    \shade[top color=accent!50!soft,bottom color=accent!15!soft] (0.5,0)
+      arc[start angle=0,end angle=180,x radius=0.5,y radius=0.4]
+      arc[start angle=180,end angle=360,x radius=0.5,y radius=0.3] -- cycle;
+    \path[region] (1,0)
+      arc[start angle=0,end angle=180,x radius=1,y radius=0.8]
+      -- (-0.5,0) arc[start angle=180,end angle=0,x radius=0.5,y radius=0.4] -- cycle;
+    \path[region,fill=accent!22!soft] (-1,0)
+      arc[start angle=180,end angle=360,x radius=1,y radius=0.6]
+      -- (0.5,0) arc[start angle=0,end angle=-180,x radius=0.5,y radius=0.3] -- cycle;
+    \draw[axis] (0,0) -- (1.30,0) node[right,inner sep=1pt] {$s$};
+    \draw[guide] (0.5,0) -- (0.5,1.04) node[above,inner sep=1pt] {$1/2$};
+    \fill[ink] (0,0) circle[radius=0.65pt]
+      (0.5,0) circle[radius=0.65pt] (1,0) circle[radius=0.65pt];
+    \node[below right,inner sep=1pt] at (1,0) {$1$};
+    \node[right,inner sep=2pt] at (0.92,-0.75) {切り欠き図};
+  \end{tikzpicture}%
+}
 
 \item 球 $V=\{(x,y,z):x^2+y^2+z^2\le1\}$ の密度を $\rho=x^2+y^2+z^2$ とする。
 質量を球面座標で求めよ。同じ球で密度が一様に1の場合の質量の何倍か。
@@ -323,10 +500,14 @@ $$
  =\int_0^1(1+x)\,dx=\frac32.
 $$
 
-\item 投影領域は単位円板で、高さは $1-r^2$ である。極座標を使うと
+\item 円柱座標では $0\le r\le1$、$0\le\theta<2\pi$、$0\le z\le1-r^2$ である。体積は
 $$
- \operatorname{Vol}(V)=\int_0^{2\pi}\int_0^1(1-r^2)r\,dr\,d\theta
+ \begin{aligned}
+ \operatorname{Vol}(V)
+ &=\int_0^{2\pi}\int_0^1\int_0^{1-r^2}r\,dz\,dr\,d\theta\\
+ &=2\pi\int_0^1(1-r^2)r\,dr
  =2\pi\left(\frac12-\frac14\right)=\frac\pi2.
+ \end{aligned}
 $$
 半径1・高さ1の円柱の体積は $\pi$ なので、その $1/2$ 倍である。
 
@@ -359,6 +540,7 @@ $$
  =\frac{4\pi}{5}.
 $$
 密度が一様に1なら質量は球の体積 $4\pi/3$ なので、その $3/5$ 倍である。
+
 \end{problems}
 \keybox{重心は密度を掛けた一次モーメントを質量で割ったもの。対称性を使うときは、形と密度の両方を確認しよう。}
 \end{document}

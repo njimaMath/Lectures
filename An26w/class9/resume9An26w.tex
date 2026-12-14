@@ -58,8 +58,8 @@
 \newcommand{\problemspace}{\par\vspace{5mm}}
 \newcommand{\exercises}{%
   {\color{accent}\hrule height 0.7pt}\vspace{3pt}%
-  \topic{演習問題（6題）}%
-  {\small 領域と積分範囲を確認し、計算過程も書こう。図を描くと範囲を読み取りやすい。}\par}
+  \topic{演習問題（4題）}%
+  {\small 基本は1、中級は2〜3、発展は4。必要に応じて投影領域を図に描け。}\par}
 \tikzset{
   handout diagram/.style={>={Stealth[length=3.2pt,width=3.2pt]},line join=round,
     every node/.style={font=\scriptsize,text=ink}},
@@ -80,21 +80,6 @@
 \fontsize{10pt}{13.5pt}\selectfont
 \setlength{\abovedisplayskip}{4pt}
 \setlength{\belowdisplayskip}{4pt}
-% Feedback section: add comments and responses here when available.
-\fancyhead[L]{\small\color{ink}\coursename{}・フィードバック}
-\handout{9}{前回のコメントへのフィードバック}
-% \feedback{comment}{response}
-\clearpage
-
-% Previous small-test section: add the questions and solutions here.
-\fancyhead[L]{\small\color{ink}\coursename{}・小テスト}
-\fancyhead[R]{\small\color{ink}第8回}
-\handouttitle{第8回\quad 小テスト}
-% Questions and solutions are intentionally blank.
-\clearpage
-
-\fancyhead[L]{\small\color{ink}\coursename{}・授業要約と演習}
-\fancyhead[R]{\small\color{ink}第\handoutnumber 回}
 \handout{9}{空間内の曲面と曲面積}\label{lesson-start}
 \keybox{到達目標：接ベクトルの外積から曲面の面積要素を求め、投影領域上の積分に直せる。
 傾き・折れ目・座標表示の退化を図で区別しよう。}
@@ -127,30 +112,41 @@ $$
 \end{minipage}
 \par\vspace{2pt}
 
-\topic{グラフで与えられる曲面}
-有界な積分可能領域 $D$ の近傍で $f$ が $C^1$ 級とする。
-曲面を $S=\{(x,y,f(x,y)):(x,y)\in D\}$ と表すと、接ベクトルは
+\topic{区分求積による曲面積の導出}
+$D=[a,b]\times[c,d]$ とし、$z=f(x,y)$ の $D$ 上の滑らかなグラフを $S$ とする。
+$D$ を $x$ 方向に $N$ 等分、$y$ 方向に $M$ 等分する。各小長方形の辺の長さは $\Delta x=(b-a)/N$、$\Delta y=(d-c)/M$ で、格子点の座標は $x_i=a+i\Delta x$、$y_j=c+j\Delta y$ である。$i=0,\ldots,N-1$、$j=0,\ldots,M-1$ として、小曲面を
 $$
- \vec r_x=(1,0,f_x),\qquad \vec r_y=(0,1,f_y),\qquad
- \vec r_x\times\vec r_y=(-f_x,-f_y,1).
+ S_{ij}=\{(x,y,z)\in S:x_i\le x\le x_{i+1},\ y_j\le y\le y_{j+1}\}
 $$
-微小領域の像を接平面上の平行四辺形で近似すると
-$$
- dS=\sqrt{1+f_x^2+f_y^2}\,dx\,dy,\qquad
- \operatorname{Area}(S)=\iint_D\sqrt{1+f_x^2+f_y^2}\,dx\,dy.
-$$
-曲面の面積は、$xy$ 平面への投影面積に局所的な傾きの効果を掛けたものになる。
+とおく。ここで $\operatorname{Area}(S)=\sum_{i,j}\operatorname{Area}(S_{ij})$ である。
 
-
-\topic{リーマン和による面積要素の見方}
-辺の差を $(\Delta x,0,\delta_x f)$、$(0,\Delta y,\delta_y f)$ と近似すると
+$\vec r(x,y)=(x,y,f(x,y))$ とおく。小長方形の左下から $x$ 方向と $y$ 方向にそれぞれ一辺分進んだときの位置ベクトルの差を、左下の点 $(x_i,y_j)$ での偏微分で近似すると
 $$
- \Delta S\approx\Delta x\Delta y
- \sqrt{1+\left(\frac{\delta_xf}{\Delta x}\right)^2
-          +\left(\frac{\delta_yf}{\Delta y}\right)^2}.
+ \begin{aligned}
+ \vec r(x_{i+1},y_j)-\vec r(x_i,y_j)
+   &\approx\vec r_x(x_i,y_j)\,\Delta x=(1,0,f_x)\,\Delta x,\\
+ \vec r(x_i,y_{j+1})-\vec r(x_i,y_j)
+   &\approx\vec r_y(x_i,y_j)\,\Delta y=(0,1,f_y)\,\Delta y
+ \end{aligned}
 $$
-細分極限で差商が偏微分に近づき、上の曲面積公式になる。
-特に $dS\ge dx\,dy$ なので、グラフの面積は投影面積以上である。
+となる。$f_x,f_y$ は $(x_i,y_j)$ での値である。右辺の二つのベクトルが張る接平面上の平行四辺形の面積で、$S_{ij}$ の面積を近似できると仮定する。外積とその大きさを計算すると、
+$$
+ \begin{aligned}
+ (\vec r_x\,\Delta x)\times(\vec r_y\,\Delta y)
+   &=(-f_x,-f_y,1)\,\Delta x\Delta y,\\
+ \operatorname{Area}(S_{ij})
+   &\approx\sqrt{1+f_x(x_i,y_j)^2+f_y(x_i,y_j)^2}\,\Delta x\Delta y.
+ \end{aligned}
+$$
+各小曲面の面積の近似を足し合わせ、$N,M\to\infty$ としてリーマン和の極限をとると
+$$
+ \begin{aligned}
+ \operatorname{Area}(S)
+ &=\lim_{N,M\to\infty}\sum_{i=0}^{N-1}\sum_{j=0}^{M-1}
+   \sqrt{1+f_x(x_i,y_j)^2+f_y(x_i,y_j)^2}\,\Delta x\Delta y\\
+ &=\iint_D\sqrt{1+f_x^2+f_y^2}\,dx\,dy.
+ \end{aligned}
+$$
 
 
 \par\vspace{2pt}\noindent
@@ -236,22 +232,16 @@ $$
 \noindent\begin{minipage}[b][0.5\textheight][t]{\linewidth}
 \exercises
 \begin{problems}
-\item $\vec a=(1,0,1)$、$\vec b=(0,1,1)$ の外積を求め、両者が張る平行四辺形と三角形の面積を求めよ。
+\item $O=(0,0,0)$、$A=(0,2,0)$、$B=(0,1,1)$ とする。外積を用いて三角形 $OAB$ の面積を求めよ。また、$xy$ 平面に投影するとどのような図形になるか。
 \problemspace
 
-\item $z=2x-y$、$(x,y)\in[0,1]\times[0,2]$ で表される曲面の面積を求めよ。
+\item $z=\max\{0,x+y-1\}$、$0\le x,y\le1$ で表される曲面の面積を求めよ。水平な部分と傾いた部分の境目を $xy$ 平面上に描け。
 \problemspace
 
-\item $z=x^2+y^2$、$x^2+y^2\le1$ で表される曲面の面積を、極座標を用いて求めよ。
+\item 円すい面 $z=2\sqrt{x^2+y^2}$ のうち $1\le x^2+y^2\le4$ を満たす部分の面積を求めよ。面積要素 $dS$ を求めるとき、偏微分の二乗和を先に整理しよう。
 \problemspace
 
-\item $z=xy$、$(x,y)\in[0,1]^2$ の曲面積を重積分で表せ。さらに、その面積が1以上 $\sqrt3$ 以下であることを示せ。
-\problemspace
-
-\item $z=|x+y|$、$(x,y)\in[-1,1]^2$ の面積を、領域を分割して求めよ。折れ目があることをどう扱ったか述べよ。
-\problemspace
-
-\item 半径 $R>0$ の上半球を $z=\sqrt{R^2-x^2-y^2}$ と表す。まず $x^2+y^2\le b^2$（$0<b<R$）の部分の面積を求め、$b\uparrow R$ の極限で上半球の面積を求めよ。
+\item 半径 $R>0$ の球面 $x^2+y^2+z^2=R^2$ のうち、$a\le z\le b$（$0<a<b<R$）の部分の面積を求めよ。$R$ を固定すると、面積は高さの差 $b-a$ だけで決まることを示せ。
 \problemspace
 \end{problems}
 \end{minipage}
@@ -261,47 +251,55 @@ $$
 {\small 設定した範囲と条件も確認しながら、計算を振り返ろう。}\par
 \begin{problems}
 \setlength{\itemsep}{7pt}
-\item $\vec a\times\vec b=(-1,-1,1)$、$|\vec a\times\vec b|=\sqrt3$。
-したがって平行四辺形の面積は $\sqrt3$、三角形の面積は $\sqrt3/2$。
+\item $\overrightarrow{OA}=(0,2,0)$、$\overrightarrow{OB}=(0,1,1)$ より
+$$
+ \overrightarrow{OA}\times\overrightarrow{OB}=(2,0,0),\qquad
+ \operatorname{Area}(\triangle OAB)=\frac12\,|(2,0,0)|=1.
+$$
+頂点の投影は $(0,0)$、$(0,2)$、$(0,1)$ である。三角形全体の投影は、$(0,0)$ と $(0,2)$ を結ぶ線分になる。
 
-\item $f_x=2$、$f_y=-1$ なので、傾きの因子は $\sqrt{1+4+1}=\sqrt6$。
-投影領域の面積が2であることから
+\item 境目は $x+y=1$ で、下の投影図では $(0,1)$ と $(1,0)$ を結ぶ線分になる。
+\begin{center}
+\begin{tikzpicture}[handout diagram,x=2.6cm,y=2.6cm]
+ \fill[soft] (0,0) -- (1,0) -- (0,1) -- cycle;
+ \draw[ink] (0,0) rectangle (1,1);
+ \draw[accent,semithick] (0,1) -- (1,0);
+ \draw[axis] (0,0) -- (1.18,0) node[right] {$x$};
+ \draw[axis] (0,0) -- (0,1.18) node[above] {$y$};
+ \node[below left] at (0,0) {$0$};
+ \node[below] at (1,0) {$1$};
+ \node[left] at (0,1) {$1$};
+ \node at (0.29,0.29) {水平};
+ \node at (0.71,0.71) {傾斜};
+\end{tikzpicture}
+\end{center}
+投影先の三角形はどちらも面積 $1/2$ である。$x+y<1$ 側は $z=0$ で水平なので面積要素は $dx\,dy$、$x+y>1$ 側は $z=x+y-1$ なので面積要素は $\sqrt{1+1^2+1^2}\,dx\,dy=\sqrt3\,dx\,dy$ である。したがって、曲面積は
 $$
- \operatorname{Area}(S)=\int_0^1\int_0^2\sqrt6\,dy\,dx=2\sqrt6.
-$$
-
-\item $f_x=2x$、$f_y=2y$。極座標で
-$$
- \operatorname{Area}(S)=2\pi\int_0^1r\sqrt{1+4r^2}\,dr
- =\frac\pi6(5\sqrt5-1).
-$$
-置換 $u=1+4r^2$ により $du=8r\,dr$ となる。
-
-\item $f_x=y$、$f_y=x$ なので
-$$
- \operatorname{Area}(S)=\int_0^1\int_0^1\sqrt{1+x^2+y^2}\,dy\,dx.
-$$
-単位正方形上では $1\le\sqrt{1+x^2+y^2}\le\sqrt3$。
-この不等式を面積1の領域上で積分して $1\le\operatorname{Area}(S)\le\sqrt3$ を得る。
-
-\item $x+y>0$ では $(f_x,f_y)=(1,1)$、$x+y<0$ では $(-1,-1)$。
-どちらも面積要素は $\sqrt3\,dA$ である。
-折れ目 $x+y=0$ の両側に分けて積分し、面積0の共通境界は重ねて数えない。
-$$
- \operatorname{Area}(S)=\sqrt3\,\operatorname{Area}([-1,1]^2)=4\sqrt3.
+ \operatorname{Area}(S)=\frac12+\frac{\sqrt3}{2}=\frac{1+\sqrt3}{2}.
 $$
 
-\item $r<R$ では $f_x=-x/\sqrt{R^2-r^2}$、$f_y=-y/\sqrt{R^2-r^2}$ より
+\item $r=\sqrt{x^2+y^2}$ とすると $f_x=2x/r$、$f_y=2y/r$ なので
 $$
- \sqrt{1+f_x^2+f_y^2}=\frac R{\sqrt{R^2-r^2}}.
+ f_x^2+f_y^2=\frac{4(x^2+y^2)}{r^2}=4,\qquad dS=\sqrt5\,dx\,dy.
 $$
-したがって半径 $b<R$ の投影領域に対応する面積は
+投影領域は $1\le r\le2$ の円環なので
 $$
- A(b)=2\pi R\int_0^b\frac{r}{\sqrt{R^2-r^2}}\,dr
- =2\pi R\left(R-\sqrt{R^2-b^2}\right).
+ \operatorname{Area}(S)=\sqrt5\,\pi(2^2-1^2)=3\pi\sqrt5.
 $$
-$b\uparrow R$ として上半球の面積は $2\pi R^2$。
-赤道付近でグラフの傾きは発散するが、面積の広義積分は収束する。
+
+\item $r=\sqrt{x^2+y^2}$ とする。$a\le z\le b$ に $z=\sqrt{R^2-r^2}$ を代入すると、投影領域は $\sqrt{R^2-b^2}\le r\le\sqrt{R^2-a^2}$ の円環となる。$f_x=-x/\sqrt{R^2-r^2}$、$f_y=-y/\sqrt{R^2-r^2}$ より
+$$
+ dS=\frac{R}{\sqrt{R^2-r^2}}\,dx\,dy.
+$$
+極座標で積分すると
+$$
+ \begin{aligned}
+ \operatorname{Area}(S)
+ &=2\pi R\int_{\sqrt{R^2-b^2}}^{\sqrt{R^2-a^2}}\frac{r}{\sqrt{R^2-r^2}}\,dr\\
+ &=2\pi R\left[-\sqrt{R^2-r^2}\right]_{\sqrt{R^2-b^2}}^{\sqrt{R^2-a^2}}
+ =2\pi R(b-a).
+ \end{aligned}
+$$
+$R$ が一定なら、この面積は高さの差 $b-a$ だけで決まる。
 \end{problems}
-\keybox{曲面積は非負で、グラフなら投影面積以上になる。折れ目は部分に分け、表示が退化する場所は極限や別の表示で扱おう。}
 \end{document}
