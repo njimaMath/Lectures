@@ -185,51 +185,42 @@ $$
 \newpage
 % Keep the remaining summary in the upper half of page 2.
 \noindent\begin{minipage}[b][\dimexpr0.5\textheight-\parskip\relax][t]{\linewidth}
-\topic{ポテンシャルと恒等式}
-$\vec F=\nabla\phi$ と書けるとき、$\phi$ をスカラーポテンシャルという。
-$C^2$ 級の $\phi$、$\vec A$ について、混合偏微分の交換から
-$$
- \nabla\times(\nabla\phi)=\vec0,\qquad
- \nabla\cdot(\nabla\times\vec A)=0.
-$$
-$\vec F=\nabla\times\vec A$ と書けるとき、$\vec A$ はベクトルポテンシャルである。
-星形の開集合上では、$C^1$ 級の $\vec F$ に対する $\operatorname{curl}\vec F=\vec0$ は
-スカラーポテンシャルの存在を導く。領域に穴がある場合は、この条件だけでは十分でない。
+\topic{スカラーポテンシャル}
+$\vec F=\nabla\phi$ を満たすスカラー場 $\phi$ を、$\vec F$ のスカラーポテンシャルという。
 
-
-星形とは、ある点 $a\in U$ から各点 $x\in U$ への線分が、すべて $U$ に含まれること。
-
-\topic{例：ポテンシャルを成分から求める}
-$\vec F=(2xy,x^2,0)$ に対して $\phi_x=2xy$ を積分すると
-$\phi=x^2y+h(y,z)$。残りの成分から $h_y=h_z=0$ なので
+\examplelabel{定理}\quad $\mathbb R^2$ 全体で定義された $C^1$ 級のベクトル場 $\vec F=(P,Q)$ について、次が成り立つ。
 $$
- \phi=x^2y+C,\qquad \nabla\phi=(2xy,x^2,0).
+ \vec F\text{ がスカラーポテンシャルをもつ}
+ \quad\Longleftrightarrow\quad
+ \mathbb R^2\text{ のすべての点で }P_y=Q_x.
 $$
-\keybox{勾配・発散・回転の入力と出力を確認する。ポテンシャルの存在を判断するときは、場の微分だけでなく領域の条件も調べる。}
+\examplelabel{証明}\quad $P=\phi_x,\ Q=\phi_y$ なら $\phi$ は $C^2$ 級なので、混合偏微分の順序を交換して $P_y=Q_x$ を得る。
 
-\par\vspace{2pt}\noindent
-\begin{minipage}[b]{0.48\linewidth}\centering
-\begin{tikzpicture}[handout diagram,x=1cm,y=0.8cm]
-\coordinate (A) at (0,0); \coordinate (B) at (3,1.5);
- \draw[->,accent,semithick] (A) .. controls (0.5,2.2) and (2.2,2.5) .. (B);
- \draw[->,ink,semithick] (A) .. controls (1.3,-0.3) and (2.4,0.2) .. (B);
- \fill[ink] (A) circle (1.6pt) node[below left] {$A$};
- \fill[ink] (B) circle (1.6pt) node[right] {$B$};
- \node at (1.5,0.85) {$\phi(B)-\phi(A)$};
-\end{tikzpicture}\par
-{\small\color{muted}勾配の場では、積分は端点だけで決まる}\par
-\end{minipage}\hfill
-\begin{minipage}[b]{0.48\linewidth}\centering
-\begin{tikzpicture}[handout diagram,x=0.9cm,y=0.55cm]
-\path[region,even odd rule] (0,0) circle (1.4) (0,0) circle (0.45);
- \draw[accent,->,semithick] (10:1.1) arc[start angle=10,end angle=300,radius=1.1];
- \fill[ink] (0,0) circle (1.5pt);
- \node at (0,-1.8) {$r^2=x^2+y^2>0$};
- \node[above] at (0,1.6) {$\vec F=(-y/r^2,x/r^2,0)$};
-\end{tikzpicture}\par
-{\small\color{muted}軸を除いた領域：回転は0でも循環は $2\pi$}\par
-\end{minipage}
-\par\vspace{2pt}
+逆に $P_y=Q_x$ とする。原点から $(x,0)$ を経て $(x,y)$ へ進む折れ線に沿って、
+$$
+ \phi(x,y)=\int_0^x P(s,0)\,ds+\int_0^y Q(x,t)\,dt
+$$
+とおく。微積分の基本定理より $\phi_y(x,y)=Q(x,y)$ である。また、$Q$ は $C^1$ 級なので積分の中で微分でき、
+$$
+ \phi_x(x,y)=P(x,0)+\int_0^y Q_x(x,t)\,dt
+ =P(x,0)+\int_0^y P_y(x,t)\,dt=P(x,y).
+$$
+したがって $\nabla\phi=(P,Q)=\vec F$ である。
+
+\par\vspace{4pt}\examplelabel{例}\quad $\vec F=(2xy,x^2)$ では $P_y=Q_x=2x$ である。$\phi_x=2xy$ を積分すると $\phi=x^2y+h(y)$。
+$\phi_y=x^2+h'(y)=x^2$ より $h'(y)=0$ なので、$\phi=x^2y+C$（$C$ は任意定数）となる。
+
+\par\vspace{4pt}
+\examplelabel{原点を除いた平面での反例}\quad $\mathbb R^2\setminus\{(0,0)\}$ 上で $\vec F=(-y,x)/(x^2+y^2)$ とすると、$P_y=Q_x$ が成り立つ。
+もし $\vec F=\nabla\phi$ なら、単位円 $c(t)=(\cos t,\sin t)$ 上で
+$$
+ \frac{d}{dt}\phi(c(t))=\vec F(c(t))\cdot c'(t)=1.
+$$
+$0$ から $2\pi$ まで積分すると $\phi(c(2\pi))-\phi(c(0))=2\pi$ となり、$c(2\pi)=c(0)$ に矛盾する。
+
+\topic{ベクトルポテンシャル（3次元）}
+$\vec F=\nabla\times\vec A$ を満たすベクトル場 $\vec A$ を、$\vec F$ のベクトルポテンシャルという。
+$\vec A$ が $C^2$ 級なら、$\nabla\cdot\vec F=\nabla\cdot(\nabla\times\vec A)=0$ が成り立つ。
 
 \end{minipage}\par\nointerlineskip
 % Keep the exercises and writing space in the lower half of page 2.
