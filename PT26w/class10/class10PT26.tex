@@ -75,29 +75,23 @@ $$\E[\bar X_n]=m,\qquad
 $$P(|\bar X_n-m|\ge\varepsilon)
   \le \frac{\Var(\bar X_n)}{\varepsilon^2}
   =\frac{v}{n\varepsilon^2}\longrightarrow 0\,.$$
-許容する誤差 $\varepsilon$ を固定すれば、$|\bar X_n-m|\ge\varepsilon$ となる確率の上界は $n$ とともに $0$ に近づく。
+許容する誤差 $\varepsilon$ を固定すれば、$|\bar X_n-m|\ge\varepsilon$ となる確率は $n$ とともに $0$ に近づく。
 
 \examplelabel{例　2進展開の桁の割合}\quad $(0,1)$ 上の一様乱数の2進展開の第 $j$ 桁を $B_j$ とする。展開が二通りあるときは末尾が $0$ で続く方を使う。先頭 $k$ 桁の各並びは確率 $2^{-k}$ で現れるので、$B_j$ は独立同分布で $P(B_j=1)=1/2$ となる。大数の弱法則より、先頭 $n$ 桁に占める $1$ の割合 $n^{-1}\sum_{j=1}^n B_j$ は $1/2$ に確率収束する。
 
 \topic{演習問題}
 \begin{enumerate}[label=\arabic*.]
-\item $X_1,\ldots,X_n$ が率 $\lambda>0$ の指数分布に独立に従うとする。標本平均 $\bar X_n$ の期待値と分散を求め、Chebyshev の不等式を使って、$\varepsilon>0$ に対する $P(|\bar X_n-1/\lambda|\ge\varepsilon)$ の上界を求めよ。
 \item 公平なサイコロを独立に $n$ 回投げ、出目の平均を $\bar D_n$ とする。$\bar D_n$ の期待値と分散を求め、$\bar D_n$ が確率収束する先を答えよ。
 \end{enumerate}
 
 \topic{レポート問題}
 \begin{enumerate}[label=\arabic*.]
-\item 公平なコインを独立に $n$ 回投げる。$j$ 回目が表なら $X_j=1$、裏なら $X_j=-1$ とし、標本平均を $\bar X_n=(X_1+\cdots+X_n)/n$ とする。和の四乗を展開し、四次モーメント $\E[\bar X_n^4]$ を求めよ。展開では、添字が奇数回現れる項の期待値は $0$ になる。
 
-$\bar X_n^4$ に Markov の不等式を使い、$\varepsilon>0$ に対する $P(|\bar X_n|\ge\varepsilon)$ の上界を求めよ。$n=16$、$\varepsilon=1/2$ のとき、この上界を Chebyshev の不等式で得られる上界と比べよ。
-
-\item 独立同分布な確率変数列 $X_1,X_2,\ldots$ が $\E[X_1]=0$、$\E[X_1^2]=\infty$ を満たすとし、$S_n=X_1+\cdots+X_n$ とおく。$S_n/\sqrt n$ は、分散が正の正規分布に分布収束しうるか。また、分母を別の正の定数列 $(a_n)$ に替えたとき、$S_n/a_n$ がそのような正規分布に分布収束する例はあるか。理由を添えて論じよ。
+\item マルコフの不等式が等式にならない例を与えよ。（なるべく非自明な確率変数で）
+\item すべての $i\ge 1$ について $\E[X_i]=0$ かつ $\E[X_i^2]=\infty$ を満たす独立同分布の確率変数列 $X_1,X_2,\ldots$ で、ある $0<v<\infty$ に対して
+$$\frac{1}{\sqrt{n}}\sum_{i=1}^{n}X_i\Rightarrow N(0,v)\qquad(n\to\infty)$$
+となるものは存在するか。またその結論に至った理由を述べよ。ここで、$\Rightarrow$ は分布収束を表す。
 \end{enumerate}
-
-\examplelabel{参考　有限分散の場合の中心極限定理}\quad 平均 $m$、標準偏差 $0<\sigma<\infty$ の独立同分布列について、任意の実数 $a<b$ に対し
-$$P\!\left(a\le\frac{\sqrt n(\bar X_n-m)}{\sigma}\le b\right)
-  \longrightarrow P(a\le Z\le b)\qquad(n\to\infty)\,.$$
-ただし、$\bar X_n$ は標本平均、$Z$ は標準正規分布に従う確率変数である。
 
 \clearpage
 \renewcommand{\lecturenumber}{11}
@@ -109,7 +103,7 @@ $$g(x)=\E[Y\mid X=x]
   :=\frac{\E[Y\ind_{\{X=x\}}]}{P(X=x)}
   =\frac{\displaystyle\sum_{y\in I_Y}yP(X=x,Y=y)}{P(X=x)}
   \,.$$
-分子の級数は $\E[|Y|]<\infty$ より絶対収束する。$P(X=x)=0$ のときは $g(x)=0$ とおく。
+  $P(X=x)=0$ のときは $g(x)=0$ とおく。
 \keybox{$X$ による $Y$ の条件付き期待値を $\E[Y\mid X]=g(X)$ と定める。$\E[Y\mid X=x]$ は数であり、$\E[Y\mid X]$ は $X$ の値に応じて決まる確率変数である。}
 
 \topic{条件付き確率}
@@ -120,26 +114,24 @@ $$P(A\mid X=x)=\frac{P(A\cap\{X=x\})}{P(X=x)}\,.$$
 \examplelabel{例　2回のコイントス}\quad 公平なコインを独立に2回投げる。表の総数を $X$、1回目が表となる事象を $A$ とする。$X=0,2$ のとき、$\ind_A$ の値はそれぞれ $0,1$ である。$X=1$ のときは二つの順序が等確率なので $P(A\mid X=1)=1/2$ となる。したがって $\E[\ind_A\mid X]=P(A\mid X)=X/2$ である。
 
 \topic{全期待値と全確率}
-$|g(x)|P(X=x)\le \E[|Y|\ind_{\{X=x\}}]$ より、$\E[Y\mid X]$ は可積分である。条件ごとの平均を $X$ の分布で平均し直すと、もとの期待値に戻る。
+条件ごとの平均を $X$ の分布で平均し直すと、もとの期待値に戻る。
 $$\E[\E[Y\mid X]]=\E[Y],\qquad \E[P(A\mid X)]=P(A)\,.$$
-左の全期待値の公式はレポート問題で証明する。右の全確率の公式は $Y=\ind_A$ の場合である。
 
 \topic{条件付き期待値の基本性質}
-可積分な離散確率変数 $Z$、定数 $a,b\in\R$、有界な関数 $h:I_X\to\R$ に対し、定義から次の等式が確率 $1$ で成り立つ。
+離散確率変数 $X,Y,Z$、定数 $a,b\in\R$、有界な関数 $h:I_X\to\R$ に対し、次の等式が確率 $1$ で成り立つ。
 $$\E[aY+bZ\mid X]=a\E[Y\mid X]+b\E[Z\mid X],
   \qquad \E[h(X)Y\mid X]=h(X)\E[Y\mid X]\,.$$
-$W$ が $X$ の関数であるとき、$\E[\E[Y\mid X]\mid W]=\E[Y\mid W]$ が確率 $1$ で成り立つ（塔の性質）。$P(W=w)>0$ のとき、$\{W=w\}$ に含まれる各 $\{X=x\}$ について $\E[\E[Y\mid X]\ind_{\{X=x\}}]=\E[Y\ind_{\{X=x\}}]$ を足し合わせ、$P(W=w)$ で割ればよい。
 
 \topic{演習問題}
 \begin{enumerate}[label=\arabic*.]
 \item 公平なコインを独立に3回投げ、$A$ を1回目が表となる事象、$T$ を表の総数とする。各 $t=0,1,2,3$ に対する $P(A\mid T=t)$ を求め、$P(A\mid T)$ を $T$ の式で表せ。
-\item 公平なサイコロの出目を $D$ とし、$D$ が奇数なら $X=0$、偶数なら $X=1$ とする。$\E[D\mid X]$ と $P(D\ge 4\mid X)$ をそれぞれ $X$ の式で表せ。
+\item 赤玉2個と白玉3個が入った袋から、玉を1個ずつ無作為に、戻さずに4個取り出す。最初の2個に含まれる赤玉の個数を $X$、次の2個に含まれる赤玉の個数を $Y$ とする。各 $x=0,1,2$ に対する $\E[Y\mid X=x]$ を求め、$\E[Y\mid X]$ を $X$ の式で表せ。
 \end{enumerate}
 
 \topic{レポート問題}
 \begin{enumerate}[label=\arabic*.]
-\item 公平なサイコロを独立に2回投げ、出目を $U,V$、和を $S=U+V$ とする。$\E[U\mid S]$ を $S$ の式で表し、その確率分布を求めよ。各 $s$ について、$U+V=s$ となる出目の組を数えるとよい。
-\item 離散確率変数 $X,Y$ が $\E[|Y|]<\infty$ を満たすとする。定義から $\E[\E[Y\mid X]]=\E[Y]$ を証明せよ。$\{X=x\}$ ごとに和をとり、使う級数が絶対収束することも確認せよ。
+\item 公平なサイコロを独立に2回投げ、出た目を $U,V$、和を $S=U+V$ とする。$\E[U\mid S]$ を $S$ の式で表し、その確率分布を求めよ。(ヒント: 各 $s$ について、$U+V=s$ となる組を数えるとよい。)
+\item 離散確率変数 $X,Y$ が $\E[|Y|]<\infty$ を満たすとする。$\E[\E[Y\mid X]]=\E[Y]$ を証明せよ。
 \end{enumerate}
 
 \end{document}
