@@ -1,6 +1,9 @@
-% 先に挿入用の小テストを作成：platex -interaction=nonstopmode -halt-on-error smalltest9_review.tex
-% 続いて PDF に変換：dvipdfmx smalltest9_review.dvi
-% このフォルダーで2回実行：pdflatex -interaction=nonstopmode -halt-on-error resume10An26w.tex
+% 小テストの PDF を作り直すときは、このフォルダーで次の2コマンドを順に実行する。
+% platex -interaction=nonstopmode -halt-on-error smalltest9_review.tex
+% dvipdfmx smalltest9_review.dvi
+% レジュメ本体は、このフォルダーで次のコマンドを2回実行する。
+% pdflatex -interaction=nonstopmode -halt-on-error resume10An26w.tex
+% リポジトリ直下から実行するときは、原稿を An26w/class10/resume10An26w.tex と指定する。
 \documentclass[a4paper,10pt,pdflatex,ja=standard,jafont=ipaex-type1,
   magstyle=real,scale=1]{bxjsarticle}
 \usepackage{lmodern}
@@ -14,6 +17,8 @@
 \usepackage{fancyhdr}
 \usepackage{lastpage}
 \usepackage{pdfpages}
+% リポジトリ直下から実行するときの小テスト PDF の検索先。
+\graphicspath{{An26w/class10/}}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
 
@@ -72,7 +77,7 @@
   axis/.style={->,ink,thin}}
 
 
-% Review Q&A can also be used for actual student feedback when it is available.
+% 学生コメントと回答を一組にして配置する。
 \newcommand{\feedback}[2]{%
   \par\addvspace{8pt}\noindent\begin{minipage}{\linewidth}%
   {\color{ink}Q. #1}\par\vspace{2pt}%
@@ -91,10 +96,150 @@
 \fontsize{10pt}{13.5pt}\selectfont
 \setlength{\abovedisplayskip}{4pt}
 \setlength{\belowdisplayskip}{4pt}
-% Feedback section: add comments and responses here when available.
+% 前回の学生コメントと回答を内容ごとにまとめる。
 \fancyhead[L]{\small\color{ink}\coursename{}・フィードバック}
 \handout{10}{前回のコメントへのフィードバック}
-% \feedback{comment}{response}
+\topic{曲面積と平行四辺形による近似}
+\feedback{曲面を平行四辺形で近似する感覚がわからない。}{%
+曲線を接線で近似している感覚に非常に近いです。曲面 $z=f(x,y)$ でも同じで、$D$ を小さな長方形に分割すると、その上にある小さな曲面は、接平面上の平行四辺形に形が近くなります。
+この平行四辺形は $\vec a=(\Delta x,0,f_x\Delta x)$ と $\vec b=(0,\Delta y,f_y\Delta y)$ が張るもので、その面積は
+$$
+ |\vec a\times\vec b|=|(-f_x,-f_y,1)|\,\Delta x\,\Delta y=\sqrt{1+f_x^2+f_y^2}\,\Delta x\,\Delta y
+$$
+です。これを足し合わせて分割を細かくしたものが、曲面積の公式になります（下の図参照）。\par
+\vspace{3pt}\noindent
+\begin{minipage}[b]{0.42\linewidth}\centering
+% 曲線を接線の線分で近似する図。
+\begin{tikzpicture}[handout diagram,x=1cm,y=0.85cm,
+ declare function={curveg(\x)=0.3+0.15*\x+0.2*\x*\x;}]
+ \draw[axis] (0,0) -- (3.2,0) node[right] {$x$};
+ \draw[axis] (0,0) -- (0,2.75) node[above] {$y$};
+ \draw[ink,semithick] plot[domain=0.1:2.95,samples=40] (\x,{curveg(\x)});
+ \node[left] at (2.6,2.4) {$y=f(x)$};
+ \draw[guide] (1,0) -- (1,0.65);
+ \draw[guide] (2,0) -- (2,1.4);
+ \draw[guide] (1,0.65) -- (2,0.65);
+ \draw[accent,line width=1.4pt] (1,0.65) -- (2,1.2);
+ \fill[ink] (1,0.65) circle (1.3pt);
+ \draw[<->,ink] (1,-0.22) -- (2,-0.22) node[midway,below] {$\Delta x$};
+ \draw[<->,ink] (2.12,0.65) -- (2.12,1.2) node[midway,right] {$f'(x)\Delta x$};
+ \node[above left,text=accent] at (1.5,0.95) {接線};
+\end{tikzpicture}\par
+{\small\color{muted}曲線：長さ $\approx\sqrt{1+f'(x)^2}\,\Delta x$}\par
+\end{minipage}\hfill
+\begin{minipage}[b]{0.56\linewidth}\centering
+% 小さな曲面と、その接平面上の平行四辺形を描く。
+\begin{tikzpicture}[handout diagram,
+ x={(-0.55cm,-0.55cm)},y={(0.95cm,0cm)},z={(0cm,0.6cm)},
+ declare function={surfh(\u,\v)=2-0.3*\u+0.7*\v-0.2*\v*\v;}]
+ % 底面の領域 D と小さな長方形
+ \path[fill=soft,draw=accent,thin] (0,0,0) -- (2.4,0,0) -- (2.4,3,0) -- (0,3,0) -- cycle;
+ \path[fill=accent!30,draw=accent,thin] (0.9,1,0) -- (1.7,1,0)
+   -- (1.7,2,0) -- (0.9,2,0) -- cycle;
+ \foreach \u/\v in {0.9/1,1.7/1,1.7/2,0.9/2}{
+  \draw[guide] (\u,\v,0) -- (\u,\v,{surfh(\u,\v)});}
+ % 曲面 z=f(x,y) の網目
+ \path[fill=accent,fill opacity=0.06]
+   plot[domain=0:3,samples=25] (0,\x,{surfh(0,\x)})
+   -- plot[domain=3:0,samples=25] (2.4,\x,{surfh(2.4,\x)}) -- cycle;
+ \foreach \u in {0,0.6,...,2.4}{
+  \draw[accent!50,thin] plot[domain=0:3,samples=25] (\u,\x,{surfh(\u,\x)});}
+ \foreach \v in {0,0.5,...,3}{
+  \draw[accent!50,thin] (0,\v,{surfh(0,\v)}) -- (2.4,\v,{surfh(2.4,\v)});}
+ % 小さな曲面
+ \path[fill=accent!30,fill opacity=0.8,draw=accent,thin]
+   (0.9,1,{surfh(0.9,1)}) -- (1.7,1,{surfh(1.7,1)})
+   -- plot[domain=1:2,samples=12] (1.7,\x,{surfh(1.7,\x)})
+   -- (0.9,2,{surfh(0.9,2)})
+   -- plot[domain=2:1,samples=12] (0.9,\x,{surfh(0.9,\x)}) -- cycle;
+ % 接平面上の平行四辺形（点 P で接する）
+ \path[fill=ink,fill opacity=0.15,draw=ink,thin]
+   (0.9,1,2.23) -- (1.7,1,1.99) -- (1.7,2,2.29) -- (0.9,2,2.53) -- cycle;
+ \draw[->,ink,semithick] (0.9,1,2.23) -- (1.7,1,1.99) node[left] {$\vec a$};
+ \draw[->,ink,semithick] (0.9,1,2.23) -- (0.9,2,2.53) node[above] {$\vec b$};
+ \fill[ink] (0.9,1,2.23) circle (1.3pt);
+ \draw[axis] (0,0,0) -- (2.8,0,0) node[below left] {$x$};
+ \draw[axis] (0,0,0) -- (0,3.7,0) node[right] {$y$};
+ \draw[axis] (0,0,0) -- (0,0,3.2) node[above] {$z$};
+ \node[right] at (0,3,{surfh(0,3)}) {$z=f(x,y)$};
+ \node at (2,2.6,0) {$D$};
+ \node[below] at (1.7,1.5,0) {$\Delta x\,\Delta y$};
+\end{tikzpicture}\par
+{\small\color{muted}曲面：面積 $\approx|\vec a\times\vec b|=\sqrt{1+f_x^2+f_y^2}\,\Delta x\,\Delta y$}\par
+\end{minipage}}
+
+\feedback{$(0,0,1)$ と $(-\nabla f,1)$ がなす角の $\cos$ の逆数をかけているのだと思った}{%
+それは非常によい指摘で、逆数をかけることで、射影した面積をもとの面積に引き戻していますね。}
+
+\feedback{曲面を投影した領域 $D$ は正射影ベクトルの平面版だと思った}{%
+たしかに、ベクトルの射影の二次元版という見方がありますね。
+ベクトルを正射影すると長さが $\cos\theta$ 倍になるのと同じように、平面図形を射影すると面積が $\cos\gamma$ 倍になりますね。}
+
+\topic{極座標と変数変換}
+\feedback{なぜ $dx\,dy=r\,dr\,d\theta$ なのか}{%
+$x=r\cos\theta$、$y=r\sin\theta$ とすると、変数変換でやった形から\par
+\noindent\begin{minipage}[c]{0.6\linewidth}
+$$
+\begin{aligned}
+ dx\,dy&=\left|\partial_r x\,\partial_\theta y-\partial_\theta x\,\partial_r y\right|dr\,d\theta\\
+ &=\left|\cos\theta\cdot r\cos\theta-(-r\sin\theta)\cdot\sin\theta\right|dr\,d\theta
+ =r\,dr\,d\theta
+\end{aligned}
+$$
+となります。
+\end{minipage}}
+
+\feedback{今回の近似して求めるやり方は、微小距離 $r$ をとって曲線を直線で近似しているということか？}{%
+質問の答えになっているかわからないですが、今回は $x=r\cos\theta$、$y=r\sin\theta$ として変数変換を考えています。
+ここでの $r$ は原点からの距離を表す変数で、小さく取っているのは $dr$ と $d\theta$ の方です。}
+
+\topic{授業の進み方}
+\feedback{(3) が合っているか不安}{合ってます！}
+
+\feedback{ここから難しくなるか心配。予習や春の復習は必要か？}{%
+今のところついていけているのであれば、問題ないと思います。来週以降も同じような感じの内容です。}
+
+\feedback{別のクラスは内容がもっと先に行っている}{%
+このクラスはちょっとゆっくり目なんですかね？初回とか第7回とか、余計なことをしてたりしますからね、、}
+
+\feedback{休講の予定はあるか？}{今のところないですね。}
+
+\topic{期末テストに向けて}
+\feedback{教科書の問題が難しすぎて萎える}{%
+期末テストの難易度はあれくらいですね。ぜひ完走してください。}
+
+\feedback{期末の難易度は？}{去年の問題を見た感じでいうと激むずでした。}
+
+\feedback{期末テストに向けて冬休みにやったほうがよいこと}{%
+教科書の問題を解くのがよいかと思います。だいたい同じレベルの問題が期末テストに出るので。}
+
+\topic{進路と情報工学}
+\feedback{進路をどうするか決めかねる}{%
+将来に関わることなので、よく考えて決めてもらえたらと思います。
+私も、数学、物理、情報に関することであれば助言できることもあるかもしれません。}
+
+\feedback{情報工は（AI などで）大丈夫ですか？}{%
+とても大変な状況ではあります。
+やらなければいけないことはたくさんあるのですが（暗号、ソフトウェアの証明、AI の安全性などなど）、情報にしても数学にしても今までやっていたこととかなり違うので、どう取り組み、学生をどう教育していくべきか悩ましいところです。
+個人的には、なるべく早く新しい方向性を決められるよう、最善を尽くそうと思います。}
+
+\topic{感想と近況}
+% 短いコメントが多いので2段に並べる。
+
+
+
+\feedback{インフルワクチンを受けたから体調が良い}{なにかの効果があるのでしょうかね。}
+
+\feedback{クラスの女子とクリパした。中島もクリパするか}{早クリパですね。パーティの予定はとくにないですね。}
+\feedback{年末感なくない？}{%
+たしかに、最近薄くなってますね。昔はお正月のテレビなどが盛り上がっていたからなんでしょうかね。}
+
+\feedback{今日はバイトで小学生に算数を教える。}{%
+小学生に教えるのが一番難しいといわれてますね。がんばってください。}
+
+\feedback{おでんの好きな具}{ちくわぶ}
+
+\feedback{海外で日本勢がサッカーで活躍しているので自分もがんばりたい}{その意気です！}
 \clearpage
 
 % 前回の小テストの問題と解答を配置する。
@@ -113,20 +258,29 @@ $\vec F=(P,Q,R):U\to\mathbb R^3$ をベクトル場という。
 
 
 \topic{勾配：スカラー場からベクトル場へ}
+勾配を $\nabla f=(f_x,f_y,f_z)$ とする。単位ベクトル $\vec u$ の方向に進むときの傾き
+（単位距離あたりの $f$ の変化率）を方向微分 $D_{\vec u}f$ という。
+$\nabla f\ne0$ のとき、$\theta$ を $\nabla f$ と $\vec u$ のなす角とすると、
 $$
- \nabla f=(f_x,f_y,f_z),\qquad
- D_{\vec u}f=\nabla f\cdot\vec u\quad(|\vec u|=1).
+ D_{\vec u}f=\nabla f\cdot\vec u=|\nabla f|\cos\theta
 $$
-方向微分の最大値は $|\nabla f|$。$\nabla f\ne0$ なら、最大になる方向は
-$\vec u=\nabla f/|\nabla f|$ である。
+となる。傾きは $\theta=0$、すなわち $\vec u=\nabla f/|\nabla f|$ のときに最大となり、その値は $|\nabla f|$ である。
+勾配がゼロなら、どの方向の傾きも $0$ である。
 
-$f=c$ を満たす点の集まりを等位面という。等位面上の点で勾配 $\nabla f$ がゼロでなければ、その勾配は面に垂直である。
 
 曲線 $\vec r(t)$ に沿う変化率は連鎖律により
 $$
  \frac d{dt}f(\vec r(t))=\nabla f(\vec r(t))\cdot\vec r'(t).
 $$
 
+
+
+曲面上の点 $(x,y,f(x,y))$ で、高さ $f$ を最も増加させる $xy$ 平面内の単位ベクトルは
+$$
+ \left(\frac{\partial_x f}{\sqrt{(\partial_x f)^2+(\partial_y f)^2}},\,
+       \frac{\partial_y f}{\sqrt{(\partial_x f)^2+(\partial_y f)^2}}\right)
+$$
+である。ただし、$(\partial_x f,\partial_y f)\ne(0,0)$ とする。
 
 \par\vspace{2pt}\noindent
 \begin{minipage}[b]{0.98\linewidth}\centering
@@ -159,7 +313,6 @@ $$
  \operatorname{div}\vec F=0,\qquad
  \operatorname{curl}\vec F=(0,0,2).
 $$
-発散が0でも、回転が0とは限らない。
 
 
 \par\vspace{2pt}\noindent
@@ -187,7 +340,6 @@ $$
 \end{tikzpicture}\par
 {\small\color{muted}回転：$\operatorname{curl}\vec F=(0,0,2)$}\par
 \end{minipage}
-\par\vspace{2pt}
 
 \newpage
 % Keep the remaining summary in the upper half of page 2.
@@ -294,5 +446,7 @@ $$
 一方、$\nabla\times\vec F=(0,0,2)\ne\vec0$ なので、
 この $\vec F$ を勾配として表すスカラーポテンシャルは存在しない。
 \end{problems}
-\keybox{発散0と回転0は別々の条件。回転0からポテンシャルの存在を結論するときは、定義域に関する仮定も必要になる。}
+
+\vspace{5pt}
+{\small\color{muted}このレジュメの図は Claude Code を使って作成しました。}\par
 \end{document}
