@@ -1,0 +1,27 @@
+# VS Code（LaTeX Workshop）の latexmk -pdf でこのフォルダーの両方の原稿を処理するための設定。
+# jsarticle を使う挿入用小テスト（smalltest*_review.tex）は platex と dvipdfmx で、
+# レジュメ本体（bxjsarticle）は従来どおり pdflatex でコンパイルする。
+$pdflatex = 'internal choose_engine %O %S';
+
+sub choose_engine {
+  my @opts = @_;
+  my $src = pop @opts;
+  my $uses_ptex = 0;
+  if (open(my $fh, '<', $src)) {
+    while (my $line = <$fh>) {
+      if ($line =~ /^\s*\\documentclass(\[[^\]]*\])?\{(u?jsarticle|u?jsbook|jarticle)\}/) {
+        $uses_ptex = 1;
+        last;
+      }
+    }
+    close $fh;
+  }
+  return system('pdflatex', @opts, $src) unless $uses_ptex;
+
+  # pdflatex 専用のオプションを除いて platex に渡す
+  my @popts = grep { !/^-output-format/ } @opts;
+  # 出力が DVI だと latexmk が自動で $dvipdf（dvipdfmx）を続けて実行する
+  return system('platex', @popts, $src);
+}
+
+$dvipdf = 'dvipdfmx %O -o %D %S';
