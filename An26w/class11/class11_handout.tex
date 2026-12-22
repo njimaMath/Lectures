@@ -55,11 +55,11 @@
 
 
 \newcommand{\examplelabel}[1]{{\sffamily\mdseries\color{ink}#1}}
-\newcommand{\problemspace}{\par\vspace{5mm}}
+\newcommand{\problemspace}{\par\vspace{7mm}}
 \newcommand{\exercises}{%
   {\color{accent}\hrule height 0.7pt}\vspace{3pt}%
   \topic{演習問題（6題）}%
-  {\small 領域と積分範囲を確認し、計算過程も書こう。図を描くと範囲を読み取りやすい。}\par}
+  {\small 曲線の向きとパラメータの範囲を確かめ、途中の計算や理由も書こう。}\par}
 \tikzset{
   handout diagram/.style={>={Stealth[length=3.2pt,width=3.2pt]},line join=round,
     every node/.style={font=\scriptsize,text=ink}},
@@ -215,22 +215,22 @@ $$
 \noindent\begin{minipage}[b][0.5\textheight][t]{\linewidth}
 \exercises
 \begin{problems}
-\item 半径 $R>0$ の円周 $C$ について、$\int_C1\,ds$ と $\int_Cx^2\,ds$ を求めよ。
+\item $C$ を $(0,0)$ から $(3,4)$ への線分とする。線積分 $\int_C1\,ds$ と、力 $\vec F=(1,0)$ がする仕事を求めよ。向きを逆にしたときの値も求め、その違いを説明せよ。
 \problemspace
 
-\item $\vec r(t)=(t,t^2)$（$0\le t\le1$）で表される曲線に沿って、$\int_Cx\,ds$ を求めよ。
+\item 単位円の上半分 $C=\{(x,y):x^2+y^2=1,\ y\ge0\}$ に沿う針金の線密度が $\rho(x,y)=1+y$ である。$C$ をパラメータ表示し、針金の質量を求めよ。
 \problemspace
 
-\item $\vec F=(-y,x)$ を単位円周で時計回りに積分せよ。反時計回りの値との関係も説明せよ。
+\item $C$ を $\vec r(t)=(t,t^2)$（$0\le t\le1$）で表す。力 $\vec F(x,y)=(y,x+y)$ が $C$ に沿ってする仕事を、内積を使って直接求めよ。
 \problemspace
 
-\item $\vec F=(x,y)$ の、$(0,0)$ から $(1,2)$ への線分に沿う仕事を、直接の積分とポテンシャルの両方で求めよ。
+\item 第3問の $\vec F$ のポテンシャルを一つ求めよ。それを用いて $(0,0)$ から $(1,1)$ への任意の区分的に滑らかな曲線に沿う仕事を求め、第3問の結果と照合せよ。
 \problemspace
 
-\item $\vec F=(2xy,x^2+2y)$ のポテンシャルを求め、$(0,0)$ から $(1,2)$ への任意の区分的に滑らかな曲線に沿う線積分を求めよ。
+\item $\vec G(x,y)=(0,x)$ の $(0,0)$ から $(1,1)$ までの仕事を、対角線と $(1,0)$ を経由する折れ線について求めよ。折れ線を進み、対角線を逆向きに戻る閉曲線に沿う仕事も求めよ。
 \problemspace
 
-\item $\vec F=(-y,x)$ を $(0,0)$ から $(1,1)$ へ積分する。対角線に沿う経路と、$(1,0)$ を経由する2本の線分の経路でそれぞれ計算し、経路依存性を確認せよ。
+\item 原点を除く平面で $\vec H(x,y)=\frac{1}{x^2+y^2}(-y,x)$ とする。単位円を反時計回りに一周する線積分を求め、定義域全体でのポテンシャルの有無を判定せよ。半平面 $x>0$ では $\phi=\arctan(y/x)$ がポテンシャルになることも確かめよ。
 \problemspace
 \end{problems}
 \end{minipage}

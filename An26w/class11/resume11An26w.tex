@@ -55,11 +55,11 @@
 
 
 \newcommand{\examplelabel}[1]{{\sffamily\mdseries\color{ink}#1}}
-\newcommand{\problemspace}{\par\vspace{5mm}}
+\newcommand{\problemspace}{\par\vspace{7mm}}
 \newcommand{\exercises}{%
   {\color{accent}\hrule height 0.7pt}\vspace{3pt}%
   \topic{演習問題（6題）}%
-  {\small 領域と積分範囲を確認し、計算過程も書こう。図を描くと範囲を読み取りやすい。}\par}
+  {\small 曲線の向きとパラメータの範囲を確かめ、途中の計算や理由も書こう。}\par}
 \tikzset{
   handout diagram/.style={>={Stealth[length=3.2pt,width=3.2pt]},line join=round,
     every node/.style={font=\scriptsize,text=ink}},
@@ -238,22 +238,22 @@ $$
 \noindent\begin{minipage}[b][0.5\textheight][t]{\linewidth}
 \exercises
 \begin{problems}
-\item 半径 $R>0$ の円周 $C$ について、$\int_C1\,ds$ と $\int_Cx^2\,ds$ を求めよ。
+\item $C$ を $(0,0)$ から $(3,4)$ への線分とする。線積分 $\int_C1\,ds$ と、力 $\vec F=(1,0)$ がする仕事を求めよ。向きを逆にしたときの値も求め、その違いを説明せよ。
 \problemspace
 
-\item $\vec r(t)=(t,t^2)$（$0\le t\le1$）で表される曲線に沿って、$\int_Cx\,ds$ を求めよ。
+\item 単位円の上半分 $C=\{(x,y):x^2+y^2=1,\ y\ge0\}$ に沿う針金の線密度が $\rho(x,y)=1+y$ である。$C$ をパラメータ表示し、針金の質量を求めよ。
 \problemspace
 
-\item $\vec F=(-y,x)$ を単位円周で時計回りに積分せよ。反時計回りの値との関係も説明せよ。
+\item $C$ を $\vec r(t)=(t,t^2)$（$0\le t\le1$）で表す。力 $\vec F(x,y)=(y,x+y)$ が $C$ に沿ってする仕事を、内積を使って直接求めよ。
 \problemspace
 
-\item $\vec F=(x,y)$ の、$(0,0)$ から $(1,2)$ への線分に沿う仕事を、直接の積分とポテンシャルの両方で求めよ。
+\item 第3問の $\vec F$ のポテンシャルを一つ求めよ。それを用いて $(0,0)$ から $(1,1)$ への任意の区分的に滑らかな曲線に沿う仕事を求め、第3問の結果と照合せよ。
 \problemspace
 
-\item $\vec F=(2xy,x^2+2y)$ のポテンシャルを求め、$(0,0)$ から $(1,2)$ への任意の区分的に滑らかな曲線に沿う線積分を求めよ。
+\item $\vec G(x,y)=(0,x)$ の $(0,0)$ から $(1,1)$ までの仕事を、対角線と $(1,0)$ を経由する折れ線について求めよ。折れ線を進み、対角線を逆向きに戻る閉曲線に沿う仕事も求めよ。
 \problemspace
 
-\item $\vec F=(-y,x)$ を $(0,0)$ から $(1,1)$ へ積分する。対角線に沿う経路と、$(1,0)$ を経由する2本の線分の経路でそれぞれ計算し、経路依存性を確認せよ。
+\item 原点を除く平面で $\vec H(x,y)=\frac{1}{x^2+y^2}(-y,x)$ とする。単位円を反時計回りに一周する線積分を求め、定義域全体でのポテンシャルの有無を判定せよ。半平面 $x>0$ では $\phi=\arctan(y/x)$ がポテンシャルになることも確かめよ。
 \problemspace
 \end{problems}
 \end{minipage}
@@ -263,46 +263,52 @@ $$
 {\small 設定した範囲と条件も確認しながら、計算を振り返ろう。}\par
 \begin{problems}
 \setlength{\itemsep}{7pt}
-\item $\vec r(t)=(R\cos t,R\sin t)$（$0\le t\le2\pi$）なら $|\vec r'|=R$。
+\item $\vec r(t)=(3t,4t)$（$0\le t\le1$）とすると、$|\vec r'|=5$、$\vec F\cdot\vec r'=3$ である。したがって
 $$
- \int_C1\,ds=2\pi R,\qquad
- \int_Cx^2\,ds=R^3\int_0^{2\pi}\cos^2t\,dt=\pi R^3.
+ \int_C1\,ds=\int_0^1 5\,dt=5,\qquad
+ \int_C\vec F\cdot d\vec r=\int_0^1 3\,dt=3.
+$$
+逆向きの速度は $(-3,-4)$ である。速さは $5$ のままなので弧長も $5$、内積は $-3$ になるので仕事は $-3$ となる。
+
+\item $\vec r(t)=(\cos t,\sin t)$（$0\le t\le\pi$）では $ds=dt$ だから、質量は
+$$
+ \int_C\rho\,ds=\int_0^\pi(1+\sin t)\,dt
+ =[t-\cos t]_0^\pi=\pi+2.
 $$
 
-\item $\vec r'=(1,2t)$ なので $ds=\sqrt{1+4t^2}\,dt$。したがって
+\item $\vec r'=(1,2t)$、$\vec F(\vec r(t))=(t^2,t+t^2)$ である。仕事は
 $$
- \int_Cx\,ds=\int_0^1t\sqrt{1+4t^2}\,dt
- =\left[\frac{(1+4t^2)^{3/2}}{12}\right]_0^1=\frac{5\sqrt5-1}{12}.
-$$
-
-\item 時計回りを $\vec r(t)=(\cos t,-\sin t)$（$0\le t\le2\pi$）で表す。
-$\vec F(\vec r)=(\sin t,\cos t)$、$\vec r'=(-\sin t,-\cos t)$ なので
-$$
- \oint_C\vec F\cdot d\vec r=\int_0^{2\pi}(-1)\,dt=-2\pi.
-$$
-向きを反転したため、反時計回りの値 $2\pi$ の符号が逆になった。
-
-\item 線分を $\vec r(t)=(t,2t)$（$0\le t\le1$）とすれば
-$$
- \int_C\vec F\cdot d\vec r=\int_0^1(t,2t)\cdot(1,2)\,dt=\frac52.
-$$
-また $\phi=(x^2+y^2)/2$ と取れるので、$\phi(1,2)-\phi(0,0)=5/2$ と一致する。
-
-\item $\phi_x=2xy$ より $\phi=x^2y+h(y)$。
-$\phi_y=x^2+h'(y)=x^2+2y$ から $h(y)=y^2+C$ を得る。
-$\phi=x^2y+y^2$ と選べば、どの経路でも
-$$
- \int_C\vec F\cdot d\vec r=\phi(1,2)-\phi(0,0)=2+4=6.
+ \int_0^1 (t^2,t+t^2)\cdot(1,2t)\,dt
+ =\int_0^1(3t^2+2t^3)\,dt=\frac32.
 $$
 
-\item 対角線では $\vec r(t)=(t,t)$ として
-$\vec F\cdot\vec r'=(-t,t)\cdot(1,1)=0$ なので仕事は0。
-折れ線の最初の辺 $(t,0)$ でも内積は0だが、次の辺 $(1,t)$ では
+\item $\phi_x=y$ より $\phi=xy+h(y)$ とおく。$\phi_y=x+h'(y)=x+y$ から
+$h'(y)=y$ となるので、$\phi(x,y)=xy+y^2/2$ と取れる。どの経路でも
 $$
- \int_0^1\vec F(1,t)\cdot(0,1)\,dt
- =\int_0^1(-t,1)\cdot(0,1)\,dt=1.
+ \int_C\vec F\cdot d\vec r=\phi(1,1)-\phi(0,0)=1+\frac12=\frac32,
 $$
-同じ始点・終点でも値が異なるため、この場の仕事は経路に依存する。
+となり、第3問の直接計算と一致する。
+
+\item $\vec G\cdot d\vec r=x\,dy$ である。対角線では $x=y=t$、
+折れ線では水平部分で $dy=0$、鉛直部分で $x=1$ だから
+$$
+ \int_{\text{対角線}}x\,dy=\int_0^1t\,dt=\frac12,\qquad
+ \int_{\text{折れ線}}x\,dy=0+\int_0^1 1\,dy=1.
+$$
+二つの経路で仕事が異なる。閉曲線では対角線を逆向きに戻るので、仕事は $1-1/2=1/2$ である。
+
+\item $\vec r(t)=(\cos t,\sin t)$（$0\le t\le2\pi$）では $x^2+y^2=1$ であり、
+$\vec H(\vec r(t))=\vec r'(t)$ となる。よって
+$$
+ \oint_C\vec H\cdot d\vec r=\int_0^{2\pi}|\vec r'(t)|^2\,dt=2\pi.
+$$
+閉曲線上の積分が $0$ でないため、定義域全体でのポテンシャルは存在しない。
+
+$x>0$ では $\phi=\arctan(y/x)$ を微分すると
+$$
+ (\phi_x,\phi_y)=\left(-\frac{y}{x^2+y^2},\frac{x}{x^2+y^2}\right)=\vec H(x,y).
+$$
+したがって半平面内では $\phi$ がポテンシャルになる。先ほどの単位円はこの半平面に収まらない。
 \end{problems}
 \keybox{弧長積分には速さ、仕事には速度ベクトルを使う。仕事の向きを逆にしたら、答えの符号も反転するか確認しよう。}
 \end{document}
