@@ -122,15 +122,15 @@ $$
 \topic{スカラー場の線積分}
 曲線上の連続なスカラー場 $f$ に対して
 $$
- \int_Cf\,ds:=\int_a^bf(\vec r(t))\,|\vec r'(t)|\,dt.
+ \int_Cf\,|d \vec{r}|:=\int_a^bf(\vec r(t))\,|\vec r'(t)|\,dt.
 $$
 $f$ が線密度なら、この積分は曲線状の物体の質量を表す。\\
 
 \par\examplelabel{例（らせん状の針金の質量）}\quad
 らせん $C$ に沿う針金の線密度を $\rho(x,y,z)=1+z/(2\pi)$ とする。
-曲線上の高さは $z=t$ なので、線密度は $1+t/(2\pi)$ になる。これに $ds=\sqrt2\,dt$ を掛けて積分すると、針金の質量は
+曲線上の高さは $z=t$ なので、線密度は $1+t/(2\pi)$ になる。これに $|d \vec{r}|=\sqrt2\,dt$ を掛けて積分すると、針金の質量は
 $$
- \int_C\rho\,ds
+ \int_C\rho\,|d \vec{r}|
  =\sqrt2\int_0^{2\pi}\left(1+\frac{t}{2\pi}\right)dt
  =3\pi\sqrt2.
 $$
