@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{CJKutf8}
+\usepackage[margin=15mm]{geometry}
+\usepackage{graphicx}
+\usepackage{ascmac}
+\usepackage{enumerate}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amscd}
+\usepackage{amsthm}
+\usepackage{mathtools}
+
+\pagestyle{empty}
+
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+
+\newtheorem{Def}{定義}
+\newtheorem{Prop}[Def]{命題}
+\newtheorem{Thm}[Def]{定理}
+\newtheorem{Lem}[Def]{補題}
+\newtheorem{Rem}[Def]{注意}
+\newtheorem{Cor}[Def]{系}
+\newtheorem{Ex}[Def]{例}
+\newtheorem{Mon}[Def]{問題}
+\newtheorem{Note}[Def]{記号}
+
+\begin{document}
+\begin{CJK}{UTF8}{min}
+\noindent
+{\Large ディスカッション問題（第6章：距離空間と連続写像）}
+
+\small
+
+\begin{description}
+\setlength{\itemsep}{0.4em}
+
+\item[(A)] $(X,d)$ を距離空間とする．以下の問いに答えよ．
+\begin{enumerate}[(1)]
+    \item 距離空間における開集合の定義を書き，図などを用いて直感的に説明せよ．
+    \item 任意の開集合族 $\{U_i\}_{i\in I}$ に対して，
+    \[
+        \bigcup_{i\in I} U_i
+    \]
+    が開集合であることを示せ．
+    \item 無限個の開集合からなる族 $\{U_i\}_{i\in I}$ であって，
+    \[
+        \bigcap_{i\in I} U_i
+    \]
+    が開集合でない例を構成し，実際に開集合でないことを示せ 
+    （距離空間 $(X,d)$ も自分で与えよ．）
+\end{enumerate}
+
+\item[(B)] 次の問いに答えよ．
+\begin{enumerate}[(1)]
+    \item 写像 $f:\mathbb{R}\to\mathbb{R}$ を
+    \[
+        f(x)=2x+1
+    \]
+    で定める．このとき $f$ が $\mathbb{R}$ 上連続であることを示せ．
+
+    \item 写像 $f:\mathbb{R}^2\to\mathbb{R}$ を
+    \[
+        f(x,y)=
+        \begin{cases}
+            \dfrac{xy}{|x|+|y|} & (x,y)\neq (0,0),\\
+            0 & (x,y)=(0,0)
+        \end{cases}
+    \]
+    で定める．このとき $f$ が $(0,0)$ で連続であることを示せ．
+    ただし，$\mathbb{R}^2$ の距離はユークリッド距離
+    \[
+        d((x,y),(z,w))=\sqrt{(x-z)^2+(y-w)^2}
+    \]
+    で定める．
+
+    \item 距離空間 $(X,d_X)$，$(Y,d_Y)$ と連続写像 $f:X\to Y$ を考える．
+    $X$ 上の数列 $\{a_n\}$ と $a\in X$ について，
+    \[
+       \lim_{n\to \infty} a_n = a \Longrightarrow        \lim_{n\to \infty} f(a_n) = f(a)
+    \]
+    を示せ．
+\end{enumerate}
+
+\item[(C)] 距離空間 $(X,d)$ と部分集合 $\Omega\subset X$ に対して，次の問いに答えよ．
+ただし，
+\[
+    \Omega^\circ=\{x\in X\mid \exists\delta>0,\ B(x,\delta)\subset \Omega\},
+\]
+\[
+    \overline{\Omega}
+    =\{x\in X\mid \forall\delta>0,\ B(x,\delta)\cap\Omega\neq\emptyset\}
+\]
+で定める．
+\begin{enumerate}[(1)]
+    \item $\overline{\Omega}$（閉包）が閉集合であることを示せ．
+    \item 次を示せ：
+    \[
+        X\setminus \overline{\Omega}=(X\setminus \Omega)^\circ.
+    \]
+\end{enumerate}
+
+\end{description}
+\end{CJK}
+\end{document}

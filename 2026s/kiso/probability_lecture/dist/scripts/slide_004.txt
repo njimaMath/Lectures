@@ -1,0 +1,30 @@
+4 測度論的確率論の基礎
+4.1 シグマ加法族
+4.2 確率測度の定義
+4.3 確率空間の基本性質
+定義（単調増加列）
+定理（単調増加列に対する連続性）
+集合 $\Omega$ 上の族 $\mathcal{F}$ が次の条件を満たすとき $\mathcal{F}$ をシグマ加法族と呼ぶ。
+集合の列$A_i$について、$A_i\cap A_j=\emptyset\quad (i\neq j)$であるとき、互いに素であると呼ぶ。
+集合 $\Omega$ 上のシグマ加法族 $\mathcal{F}$ に対して, 写像 $P : \mathcal{F} \to [0,1]$ が次の三条件を満たすとき, $P$ を確率測度と呼ぶ。
+確率空間は三つ組 $(\Omega, \mathcal{F}, P)$ であり, 測度 $P$ は $\mathcal{F}$ 上の可算加法的な写像となる。
+公理から直ちに導かれる性質を整理する。
+可測集合列 $(A_n)_{n\ge 1}$ が 単調増加 であるとは, すべての $n$ に対して $A_n \subseteq A_{n+1}$ が成り立つことをいう。このとき $A_n$ が極限に向かって「広がっていく」ので $(A_n)$ を増加列とも呼ぶ。
+測度空間 $(\Omega, \mathcal{F}, P)$ 上の可測集合列 $(A_n)_{n\ge 1}$ が単調増加であるとする。$A = \bigcup_{n=1}^{\infty} A_n$ とおくと, 次が成り立つ。
+$$\lim_{n\to\infty} P(A_n) = P\!\left(\bigcup_{n=1}^{\infty} A_n\right).$$
+$C_1 = A_1$, $C_n = A_n \setminus A_{n-1}$（$n\ge 2$）と定めると, $C_n$ は互いに素で $A_m = \bigcup_{k=1}^{m} C_k$, $A = \bigcup_{k=1}^{\infty} C_k$ となる。
+可算加法性より $P(A_m) = \sum_{k=1}^{m} P(C_k)$, $P(A) = \sum_{k=1}^{\infty} P(C_k)$。右辺は非負項の級数なので部分和の極限が全和に一致し, $\lim_{m\to\infty} P(A_m) = P(A)$ が従う。$\square$
+講義内容を踏まえ, 以下の問いについてレポートとしてまとめてください。必要に応じて参考文献や図表を添付し, 根拠を明確に示しましょう。
+$\Omega \in \mathcal{F}$
+もし $A \in \mathcal{F}$ ならば $A^{c} \in \mathcal{F}$
+$A_i \in \mathcal{F}$, $i \in \mathbb{N}$ ならば $\bigcup_{i=1}^{\infty} A_i \in \mathcal{F}$
+$P(A) \ge 0$ （非負性）
+$P(\Omega) = 1$ （全体の確率は1）
+互いに素な $A_i \in \mathcal{F}$ に対して $P\!\left(\bigcup_{i=1}^{\infty} A_i\right) = \sum_{i=1}^{\infty} P(A_i)$ （可算加法性）
+$P(A^{c}) = 1 - P(A)$
+$A \subseteq B$ ならば $P(A) \le P(B)$
+$P(A \cup B) = P(A) + P(B) - P(A \cap B)$
+$P\bigl(\bigcup_{i=1}^{\infty} A_i\bigr) \le \sum_{i=1}^{\infty} P(A_i)$（可算劣加法性）
+歴史の中で興味を持った出来事または人物を一つ選び, 当時の背景や影響を深掘りせよ。
+$[0, 1]$ 内のすべての部分集合に確率が定義できると仮定したときに生じる問題点を議論せよ。
+単調増加列に対する連続性を用いて、可算劣加法性を示せ: $$P\bigl(\bigcup_{i=1}^{\infty} A_i\bigr) \le \sum_{i=1}^{\infty} P(A_i)$$

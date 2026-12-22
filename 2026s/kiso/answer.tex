@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+
+%\setlength{\topmargin}{-15.4mm}
+%\setlength{\headheight}{10mm}
+%\setlength{\headsep}{0mm}
+%\setlength{\textheight}{252mm}
+%\setlength{\footskip}{5mm}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{CJKutf8}
+\usepackage[margin=15mm]{geometry}
+\usepackage{graphicx}
+\usepackage{ascmac}
+\usepackage{enumerate}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amscd}
+\usepackage{mathtools}
+
+\pagestyle{empty}
+
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+
+\newtheorem{Def}{定義}
+\newtheorem{Prop}[Def]{命題}
+\newtheorem{Thm}[Def]{定理}
+\newtheorem{Lem}[Def]{補題}
+\newtheorem{Rem}[Def]{注意}
+\newtheorem{Cor}[Def]{系}
+\newtheorem{Ex}[Def]{例}
+\newtheorem{Mon}[Def]{問題}
+\newtheorem{Note}[Def]{記号}
+
+\begin{document}
+	\begin{CJK}{UTF8}{min}
+	\noindent
+	{\Large 発表課題 解答（第6章: 距離空間と連続写像）}
+
+	\small
+
+	\begin{description}
+		\setlength{\itemsep}{0.4em}
+		\item [(A)] $(X,d)$ を距離空間とする.
+			\begin{enumerate}[(1)]
+				\item 部分集合 $U\subset X$ が開集合であるとは, 任意の $x\in U$ に対してある $\delta>0$ が存在して
+				\[
+					B(x,\delta)=\{y\in X\mid d(x,y)<\delta\}\subset U
+				\]
+				となることである. つまり, $U$ のどの点 $x$ のまわりにも, $U$ からはみ出さない十分小さい開球が入るということである.
+
+				\item $x\in \bigcup_{i\in I}U_i$ とする. このとき, ある $j\in I$ が存在して $x\in U_j$ である. $U_j$ は開集合だから, ある $\delta>0$ が存在して
+				\[
+					B(x,\delta)\subset U_j
+				\]
+				となる. したがって
+				\[
+					B(x,\delta)\subset U_j\subset \bigcup_{i\in I}U_i
+				\]
+				である. よって $\bigcup_{i\in I}U_i$ は開集合である.
+
+				\item $X=\mathbb{R}$ とし, 距離を通常の距離 $d(x,y)=|x-y|$ で定める. 各 $n\in\mathbb{N}$ に対して
+				\[
+					U_n=\left(-\frac{1}{n},\frac{1}{n}\right)
+				\]
+				とおくと, 各 $U_n$ は開集合である. 一方,
+				\[
+					\bigcap_{n=1}^{\infty}U_n=\{0\}
+				\]
+				である. 実際, $0$ はすべての $U_n$ に属する. また $x\neq 0$ ならば, ある $n\in\mathbb{N}$ について $1/n<|x|$ となるので $x\notin U_n$ である.
+
+				しかし $\{0\}$ は開集合でない. なぜなら, 任意の $\delta>0$ に対して $\delta/2\in B(0,\delta)$ であるが, $\delta/2\notin \{0\}$ だから
+				\[
+					B(0,\delta)\not\subset \{0\}
+				\]
+				である. したがって, 無限個の開集合の共通部分は開集合とは限らない.
+			\end{enumerate}
+
+		\item [(B)] 次の問いに答える.
+			\begin{enumerate}[(1)]
+				\item 任意の $a\in\mathbb{R}$ をとる. このとき
+				\[
+					|f(x)-f(a)|
+					=
+					|(2x+1)-(2a+1)|
+					=
+					2|x-a|
+				\]
+				である. $\varepsilon>0$ に対して $\delta=\varepsilon/2$ とおく. すると $|x-a|<\delta$ ならば
+				\[
+					|f(x)-f(a)|=2|x-a|<2\delta=\varepsilon
+				\]
+				となる. よって $f$ は $a$ で連続である. $a\in\mathbb{R}$ は任意だったから, $f$ は $\mathbb{R}$ 上連続である.
+
+				\item $(x,y)\neq(0,0)$ のとき
+				\[
+					|f(x,y)|
+					=
+					\left|\frac{xy}{|x|+|y|}\right|
+					\le
+					\frac{|x||y|}{|x|+|y|}
+					\le |x|
+				\]
+				である. また $|x|\le \sqrt{x^2+y^2}$ だから
+				\[
+					|f(x,y)-f(0,0)|=|f(x,y)|\le \sqrt{x^2+y^2}.
+				\]
+				したがって, $\varepsilon>0$ に対して $\delta=\varepsilon$ とおけば,
+				\[
+					d((x,y),(0,0))=\sqrt{x^2+y^2}<\delta
+				\]
+				のとき
+				\[
+					|f(x,y)-f(0,0)|<\varepsilon
+				\]
+				となる. よって $f$ は $(0,0)$ で連続である.
+
+				\item $\lim_{n\to\infty}a_n=a$ とする. 任意に $\varepsilon>0$ をとる. $f$ は連続写像だから, 特に点 $a$ で連続である. よって, ある $\delta>0$ が存在して
+				\[
+					d_X(x,a)<\delta
+					\quad\Longrightarrow\quad
+					d_Y(f(x),f(a))<\varepsilon
+				\]
+				が成り立つ.
+
+				一方, $a_n\to a$ であるから, この $\delta>0$ に対して, ある $N\in\mathbb{N}$ が存在して
+				\[
+					n\ge N \quad\Longrightarrow\quad d_X(a_n,a)<\delta
+				\]
+				となる. このとき連続性の条件で $x=a_n$ とおけば, $n\ge N$ に対して
+				\[
+					d_Y(f(a_n),f(a))<\varepsilon
+				\]
+				を得る. したがって
+				\[
+					\lim_{n\to\infty}f(a_n)=f(a)
+				\]
+				である.
+			\end{enumerate}
+
+		\item [(C)] 距離空間 $X=(X,d)$ と部分集合 $\Omega\subset X$ を考える.
+			\begin{enumerate}[(1)]
+				\item $X\setminus \overline{\Omega}$ が開集合であることを示す. $x\in X\setminus \overline{\Omega}$ とする. 閉包の定義より, ある $r>0$ が存在して
+				\[
+					B(x,r)\cap\Omega=\emptyset
+				\]
+				となる. $y\in B(x,r/2)$ とし, $z\in B(y,r/2)$ とすると,
+				\[
+					d(x,z)\le d(x,y)+d(y,z)<\frac{r}{2}+\frac{r}{2}=r
+				\]
+				より $z\in B(x,r)$ である. したがって
+				\[
+					B(y,r/2)\subset B(x,r)
+				\]
+				であり, $B(y,r/2)\cap\Omega=\emptyset$ となる. よって $y\notin \overline{\Omega}$ である.
+
+				以上より
+				\[
+					B(x,r/2)\subset X\setminus \overline{\Omega}
+				\]
+				であるから, $X\setminus \overline{\Omega}$ は開集合である. したがって $\overline{\Omega}$ は閉集合である.
+
+				\item まず $X\setminus \overline{\Omega}\subset (X\setminus \Omega)^\circ$ を示す. $x\in X\setminus \overline{\Omega}$ とする. 閉包の定義より, ある $r>0$ が存在して
+				\[
+					B(x,r)\cap\Omega=\emptyset
+				\]
+				となる. したがって $B(x,r)\subset X\setminus\Omega$ であるから,
+				\[
+					x\in (X\setminus\Omega)^\circ
+				\]
+				である.
+
+				逆に $x\in (X\setminus\Omega)^\circ$ とする. すると, ある $r>0$ が存在して
+				\[
+					B(x,r)\subset X\setminus\Omega
+				\]
+				となる. したがって $B(x,r)\cap\Omega=\emptyset$ であるから, $x$ は $\overline{\Omega}$ に属さない. つまり
+				\[
+					x\in X\setminus\overline{\Omega}
+				\]
+				である.
+
+				以上より
+				\[
+					X\setminus \overline{\Omega}=(X\setminus \Omega)^\circ
+				\]
+				が成り立つ.
+			\end{enumerate}
+	\end{description}
+	\end{CJK}
+\end{document}

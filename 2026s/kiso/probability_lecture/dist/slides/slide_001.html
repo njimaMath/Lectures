@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="file:///C:/Users/shuta/Documents/Github/Research/vendor/fonts/fonts.css" />
+    <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --accent: #1d4ed8;
+  --accent-soft: rgba(29, 78, 216, 0.12);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", "Cabin", "Hiragino Sans", "Meiryo", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  width: 100vw;
+  height: 100vh;
+}
+.slide {
+  width: 100%;
+  height: 100%;
+  padding: 72px 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  background: var(--bg);
+}
+.slide-card {
+  flex: 1;
+  background: var(--surface);
+  border-radius: 40px;
+  padding: 64px 72px;
+  box-shadow: 0 32px 60px -40px rgba(15, 23, 42, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.kicker {
+  font-family: "Cabin", sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 8px 18px;
+  border-radius: 999px;
+  width: fit-content;
+}
+h1, h2 {
+  margin: 0;
+  color: var(--accent);
+}
+h1 { font-size: 54px; }
+h2 { font-size: 42px; }
+.subtitle {
+  font-size: 26px;
+  color: var(--muted);
+  max-width: 900px;
+  line-height: 1.5;
+}
+.content {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 36px;
+  flex: 1;
+  min-height: 0;
+}
+.content.no-visuals {
+  grid-template-columns: 1fr;
+}
+.text p {
+  margin: 0 0 16px;
+  font-size: 26px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.text ul {
+  margin: 0;
+  padding-left: 24px;
+  display: grid;
+  gap: 10px;
+  font-size: 26px;
+  color: var(--ink);
+}
+.visuals {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.visuals img, .visuals svg {
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+}
+.visuals .figure {
+  padding: 18px;
+  border-radius: 24px;
+  background: #f1f5f9;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+.visuals .figure-caption {
+  font-size: 16px;
+  color: var(--muted);
+  margin-top: 10px;
+  text-align: center;
+}
+.title-slide .slide-card,
+.outro-slide .slide-card {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.title-slide h1 {
+  font-size: 64px;
+}
+.outro-slide h1 {
+  font-size: 56px;
+}
+</style>
+    <script>
+      window.MathJax = {
+        tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+        svg: { fontCache: 'global' }
+      };
+    </script>
+    <script src="file:///C:/Users/shuta/Documents/Github/Research/vendor/mathjax/tex-svg.js"></script>
+  </head>
+  <body class="section-slide">
+    <div class="slide">
+      <div class="slide-card">
+        <div class="kicker">Lecture 01</div>
+        <h2>1. 歴史のハイライト</h2>
+        
+        
+        <div class="content no-visuals">
+          <div class="text">
+            <p>確率論はパスカルとフェルマーがゲームの配当問題を議論した書簡の往復から生まれ, 次第に数学・科学の幅広い分野へと広がっていった。</p>
+<p>パスカルやフェルマーは偶然のゲームで勝利を導くための定量的戦略を追究し, 離散確率論の枠組みを築き上げた。</p>
+            <ul><li>ゲームとギャンブルから生まれた戦略思考</li><li>相転移の謎に挑んだ統計物理</li><li>量子ゆらぎが切り開いた新たな確率論</li><li>ブレーズ・パスカル (1623-1662)期待値の概念と「パスカルの三角形」を発展させ, ゲームに確率の視点を導入した。</li><li>ピエール・ド・フェルマー (1607-1665)賭博問題を組み合わせ論で解く方針を示し, 離散構造の解析に道を開いた。</li><li>ヤコブ・ベルヌーイ (1654-1705)『推測術』で大数の法則を示し, 長期的な安定性の概念を確立した。</li></ul>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

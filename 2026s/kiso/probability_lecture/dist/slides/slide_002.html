@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="file:///C:/Users/shuta/Documents/Github/Research/vendor/fonts/fonts.css" />
+    <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --accent: #1d4ed8;
+  --accent-soft: rgba(29, 78, 216, 0.12);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", "Cabin", "Hiragino Sans", "Meiryo", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  width: 100vw;
+  height: 100vh;
+}
+.slide {
+  width: 100%;
+  height: 100%;
+  padding: 72px 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  background: var(--bg);
+}
+.slide-card {
+  flex: 1;
+  background: var(--surface);
+  border-radius: 40px;
+  padding: 64px 72px;
+  box-shadow: 0 32px 60px -40px rgba(15, 23, 42, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.kicker {
+  font-family: "Cabin", sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 8px 18px;
+  border-radius: 999px;
+  width: fit-content;
+}
+h1, h2 {
+  margin: 0;
+  color: var(--accent);
+}
+h1 { font-size: 54px; }
+h2 { font-size: 42px; }
+.subtitle {
+  font-size: 26px;
+  color: var(--muted);
+  max-width: 900px;
+  line-height: 1.5;
+}
+.content {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 36px;
+  flex: 1;
+  min-height: 0;
+}
+.content.no-visuals {
+  grid-template-columns: 1fr;
+}
+.text p {
+  margin: 0 0 16px;
+  font-size: 26px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.text ul {
+  margin: 0;
+  padding-left: 24px;
+  display: grid;
+  gap: 10px;
+  font-size: 26px;
+  color: var(--ink);
+}
+.visuals {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.visuals img, .visuals svg {
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+}
+.visuals .figure {
+  padding: 18px;
+  border-radius: 24px;
+  background: #f1f5f9;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+.visuals .figure-caption {
+  font-size: 16px;
+  color: var(--muted);
+  margin-top: 10px;
+  text-align: center;
+}
+.title-slide .slide-card,
+.outro-slide .slide-card {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.title-slide h1 {
+  font-size: 64px;
+}
+.outro-slide h1 {
+  font-size: 56px;
+}
+</style>
+    <script>
+      window.MathJax = {
+        tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+        svg: { fontCache: 'global' }
+      };
+    </script>
+    <script src="file:///C:/Users/shuta/Documents/Github/Research/vendor/mathjax/tex-svg.js"></script>
+  </head>
+  <body class="section-slide">
+    <div class="slide">
+      <div class="slide-card">
+        <div class="kicker">Lecture 01</div>
+        <h2>2. 確率論と他分野</h2>
+        
+        
+        <div class="content">
+          <div class="text">
+            <p>確率空間はモデル側と観測側をつなぐ基盤であり, 確率論と統計学がどのように往復しながら知識を更新していくのかを理解する鍵になる。</p>
+            <ul><li>2.1 確率と統計3&gt; 確率空間はモデル側と観測側をつなぐ基盤であり, 確率論と統計学がどのように往復しながら知識を更新していくのかを理解する鍵になる。 確率論 モデルから予測へ (Model → Prediction) 「モデルが正しければ, このデータが観測 される確率はどのくらいか？」 統計学 データからモデルへ (Data → Model) 「観測されたデータから, 最も妥当なモデルは何か？」 理論的基礎 検証と改良 実世界のデータ 確率モデル 図1: モデルとデータの往復 天気予報で示される「降水確率40%」は, 気象データを基に構築された確率モデルによる推定値である。 医療の検査精度や治療成功率は確率測度として表現され, 意思決定やリスク評価に利用される。 交通渋滞の予測や公共交通機関のダイヤ設計には, 確率的な需要モデルが組み込まれている。 カードゲームや宝くじなどの娯楽は確率計算に基づいて設計され, フェアネスや期待値の議論に直結する。</li><li>2.2 学際的な広がり</li><li>天気予報で示される「降水確率40%」は, 気象データを基に構築された確率モデルによる推定値である。</li><li>医療の検査精度や治療成功率は確率測度として表現され, 意思決定やリスク評価に利用される。</li><li>交通渋滞の予測や公共交通機関のダイヤ設計には, 確率的な需要モデルが組み込まれている。</li><li>カードゲームや宝くじなどの娯楽は確率計算に基づいて設計され, フェアネスや期待値の議論に直結する。</li></ul>
+          </div>
+          <div class="visuals"><div class="figure">
+                <svg width="700" height="350" viewBox="0 0 700 350">
+                    <rect x="50" y="50" width="600" height="250" fill="#f8fafc" stroke="#cbd5f5" stroke-width="1.4" rx="12" ry="12"></rect>
+
+                    <rect x="80" y="100" width="240" height="170" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" rx="8" ry="8"></rect>
+                    <text x="200" y="86" text-anchor="middle" font-weight="bold" font-size="18">確率論</text>
+                    <text x="200" y="130" text-anchor="middle" font-size="14">モデルから予測へ</text>
+                    <text x="200" y="155" text-anchor="middle" font-size="14">(Model → Prediction)</text>
+                    <text x="200" y="204" text-anchor="middle" font-style="italic" font-size="12">「モデルが正しければ, このデータが観測</text>
+                    <text x="200" y="224" text-anchor="middle" font-style="italic" font-size="12">される確率はどのくらいか？」</text>
+
+                    <rect x="400" y="100" width="200" height="170" fill="#f9fbe7" stroke="#827717" stroke-width="2" rx="8" ry="8"></rect>
+                    <text x="500" y="86" text-anchor="middle" font-weight="bold" font-size="18">統計学</text>
+                    <text x="500" y="130" text-anchor="middle" font-size="14">データからモデルへ</text>
+                    <text x="500" y="155" text-anchor="middle" font-size="14">(Data → Model)</text>
+                    <text x="500" y="204" text-anchor="middle" font-style="italic" font-size="12">「観測されたデータから, </text>
+                    <text x="500" y="224" text-anchor="middle" font-style="italic" font-size="12">最も妥当なモデルは何か？」</text>
+
+                    <path d="M 320 125 L 350 125 L 400 125" fill="none" stroke="#1976d2" stroke-width="2" marker-end="url(#arrowBlue)"></path>
+                    <text x="350" y="114" text-anchor="middle" font-size="12" fill="#1976d2">理論的基礎</text>
+
+                    <path d="M 400 175 L 350 175 L 320 175" fill="none" stroke="#558b2f" stroke-width="2" marker-end="url(#arrowGreen)"></path>
+                    <text x="350" y="196" text-anchor="middle" font-size="12" fill="#558b2f">検証と改良</text>
+
+                    <defs>
+                        <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto" markerUnits="strokeWidth">
+                            <path d="M0,0 L0,8 L11,4 z" fill="#1976d2"></path>
+                        </marker>
+                        <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto" markerUnits="strokeWidth">
+                            <path d="M0,0 L0,8 L11,4 z" fill="#558b2f"></path>
+                        </marker>
+                    </defs>
+
+                    <circle cx="500" cy="288" r="16" fill="#f44336" opacity="0.7"></circle>
+                    <text x="528" y="288" text-anchor="start" dominant-baseline="middle" font-size="12" fill="#475569">実世界のデータ</text>
+
+                    <circle cx="200" cy="288" r="16" fill="#0284c7" opacity="0.7"></circle>
+                    <text x="228" y="288" text-anchor="start" dominant-baseline="middle" font-size="12" fill="#475569">確率モデル</text>
+                </svg>
+                <div class="figure-caption">図1: モデルとデータの往復</div>
+            </div>
+<div class="figure">
+                <svg width="700" height="500" viewBox="0 0 700 500">
+                    <circle cx="350" cy="250" r="100" fill="#3f51b5" opacity="0.8"></circle>
+                    <text x="350" y="250" text-anchor="middle" fill="white" font-weight="bold" font-size="20">確率論</text>
+
+                    <circle cx="550" cy="150" r="70" fill="#e91e63" opacity="0.75"></circle>
+                    <text x="550" y="150" text-anchor="middle" fill="white" font-weight="bold" font-size="16">統計学</text>
+                    <line x1="425" y1="200" x2="500" y2="170" stroke="#999" stroke-width="2"></line>
+
+                    <circle cx="550" cy="350" r="70" fill="#009688" opacity="0.75"></circle>
+                    <text x="550" y="350" text-anchor="middle" fill="white" font-weight="bold" font-size="16">量子力学</text>
+                    <line x1="425" y1="300" x2="500" y2="330" stroke="#999" stroke-width="2"></line>
+
+                    <circle cx="200" cy="400" r="70" fill="#ff9800" opacity="0.75"></circle>
+                    <text x="200" y="400" text-anchor="middle" fill="white" font-weight="bold" font-size="16">金融工学</text>
+                    <line x1="290" y1="325" x2="240" y2="360" stroke="#999" stroke-width="2"></line>
+
+                    <circle cx="150" cy="150" r="70" fill="#4caf50" opacity="0.75"></circle>
+                    <text x="150" y="150" text-anchor="middle" fill="white" font-weight="bold" font-size="16">機械学習</text>
+                    <line x1="275" y1="200" x2="200" y2="170" stroke="#999" stroke-width="2"></line>
+
+                    <circle cx="350" cy="100" r="50" fill="#673ab7" opacity="0.75"></circle>
+                    <text x="350" y="100" text-anchor="middle" fill="white" font-weight="bold" font-size="14">情報理論</text>
+                    <line x1="350" y1="150" x2="350" y2="120" stroke="#999" stroke-width="2"></line>
+
+                    <circle cx="350" cy="400" r="50" fill="#2196f3" opacity="0.75"></circle>
+                    <text x="350" y="400" text-anchor="middle" fill="white" font-weight="bold" font-size="14">暗号技術</text>
+                    <line x1="350" y1="350" x2="350" y2="380" stroke="#999" stroke-width="2"></line>
+
+                    <circle cx="500" cy="250" r="40" fill="#8bc34a" opacity="0.75"></circle>
+                    <text x="500" y="250" text-anchor="middle" fill="white" font-weight="bold" font-size="12">遺伝学</text>
+                    <line x1="450" y1="250" x2="480" y2="250" stroke="#999" stroke-width="2"></line>
+
+                    <circle cx="200" cy="250" r="40" fill="#f44336" opacity="0.75"></circle>
+                    <text x="200" y="250" text-anchor="middle" fill="white" font-weight="bold" font-size="12">保険数理</text>
+                    <line x1="250" y1="250" x2="220" y2="250" stroke="#999" stroke-width="2"></line>
+                </svg>
+                <div class="figure-caption">図2: 確率論が結ぶ学際領域の例</div>
+            </div></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
