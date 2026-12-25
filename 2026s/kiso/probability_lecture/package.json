@@ -1,0 +1,11 @@
+{
+  "name": "probability-lecture-video-pipeline",
+  "private": true,
+  "scripts": {
+    "make-video": "node make_video/index.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0-rc.12",
+    "playwright": "^1.43.0"
+  }
+}

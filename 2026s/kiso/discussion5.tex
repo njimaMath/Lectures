@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{jsarticle}
+
+%\setlength{\topmargin}{-15.4mm}  
+%\setlength{\headheight}{10mm} 
+%\setlength{\headsep}{0mm}  
+%\setlength{\textheight}{252mm} 
+%\setlength{\footskip}{5mm}  
+
+
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{ascmac}
+\usepackage{enumerate}
+%\usepackage{moreverb}
+\usepackage{amsmath}
+%\usepackage{mathrsfs}
+\usepackage{amsfonts}
+%\usepackage{amssymb}
+%\usepackage{tikz-cd}
+%\usepackage{here}
+%\usepackage{mathtools}
+%\usepackage{relsize}
+%\usepackage[all]{xy}
+\usepackage{amsfonts}
+\usepackage{amscd}
+\usepackage{mathtools}
+%\usepackage{relsize}
+%\usepackage{tikz}
+%\usetikzlibrary{intersections,calc}
+%\usepackage{latexsym}
+%\usepackage{amsthm}
+
+\pagestyle{empty}
+
+%\theoremstyle{definition}
+\newtheorem{Def}{定義}
+%\newtheorem{Def}{定義}[chapter]
+\newtheorem{Prop}[Def]{命題}
+\newtheorem{Thm}[Def]{定理}
+\newtheorem{Lem}[Def]{補題}
+\newtheorem{Rem}[Def]{注意}
+\newtheorem{Cor}[Def]{系}
+\newtheorem{Ex}[Def]{例}
+\newtheorem{Mon}[Def]{問題}
+\newtheorem{Note}[Def]{記号}
+
+
+
+
+%メモ
+%\underset{\textrm{def}}{\Leftrightarrow}
+
+\begin{document}
+	\noindent
+	{\Large ディスカッション問題}
+	\begin{description} 
+		\setlength{\itemsep}{1cm}
+		\item [(A)] $K$: 体, $V$, $W$: $K$線形空間, $f: V\to W$: $K$線形写像に対して, 次の問いに答えよ. 
+			\begin{enumerate}[(1)]
+				\item $f$が単射であることと$\mathrm{Ker}f=\{\textbf{0}\}$が成り立つことが同値であることを証明せよ. 
+				\item $\mathrm{Ker}f$は$V$の$K$部分空間であることを証明せよ. 
+				\item 次を満たす$\mathbb{R}$線形写像$g: \mathbb{R}^3\to \mathbb{R}$を作れ: 
+				\[
+					\mathrm{Ker}g=\left\{a_1
+						\begin{pmatrix}
+							1 \\ -1 \\ 0
+						\end{pmatrix}+a_2
+						\begin{pmatrix}
+							0 \\ 1 \\ -1
+						\end{pmatrix}\in\mathrm{R}^3\mid a_1, a_2\in\mathbb{R}\right\}. 
+				\]
+			\end{enumerate} 		
+		\item [(B)] $K$: 体, $V$, $W$: $K$線形空間, $f: V\to W$: $K$線形写像に対して, 次の問いに答えよ. 
+			\begin{enumerate}[(1)]
+				\item $f$が全射であることと$\mathrm{Im}f=W$が成り立つことが同値であることを証明せよ. 
+				\item $\mathrm{Im}f$は$W$の$K$部分空間であることを証明せよ. 
+				\item $\dim(\mathrm{Im}g)=1$となる$\mathbb{R}$線形写像$g: \mathbb{R}^2\to\mathbb{R}^2$を作れ. 
+			\end{enumerate}
+		\item [(C)] $\mathbb{R}[x]_2$: 2次以下の実係数多項式全体に対して, 次の問いに答えよ. 
+			\begin{enumerate}[(1)]
+				\item $\{1, x, x^2\}$以外の基底を挙げよ. 
+				\item $D: \mathbb{R}[x]_2\to\mathbb{R}_1$ ($p(x)\mapsto p'(x)$): $x$に関する微分とする. (1)で挙げた基底に関する表現行列を求めよ. 
+				\item $K$: 体, $V$, $W$: $K$線形空間とする. $\dim V=\dim W$ならば, $V$と$W$は$K$線形同型であることを証明せよ. 
+			\end{enumerate}
+	\end{description}
+\end{document}

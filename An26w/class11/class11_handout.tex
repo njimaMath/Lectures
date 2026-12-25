@@ -12,7 +12,7 @@
 \usepackage{fancyhdr}
 \usepackage{lastpage}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+\usetikzlibrary{arrows.meta}
 
 \definecolor{ink}{HTML}{193A5C}
 \definecolor{accent}{HTML}{237D82}
@@ -55,16 +55,14 @@
 
 
 \newcommand{\examplelabel}[1]{{\sffamily\mdseries\color{ink}#1}}
-\newcommand{\problemspace}{\par\vspace{5mm}}
+\newcommand{\problemspace}{\par\vspace{12mm}}
 \newcommand{\exercises}{%
   {\color{accent}\hrule height 0.7pt}\vspace{3pt}%
-  \topic{演習問題（6題）}%
-  {\small 領域と積分範囲を確認し、計算過程も書こう。図を描くと範囲を読み取りやすい。}\par}
+  \topic{演習問題（5題）}%
+  {\small 曲線の向きとパラメータの範囲を確かめ、計算や理由も書こう。}\par}
 \tikzset{
   handout diagram/.style={>={Stealth[length=3.2pt,width=3.2pt]},line join=round,
-    every node/.style={font=\scriptsize,text=ink}},
-  region/.style={fill=soft,draw=accent,semithick},
-  slice/.style={accent,line width=1.8pt},
+    every node/.style={font=\small,text=ink}},
   guide/.style={muted,densely dashed,thin},
   axis/.style={->,ink,thin}}
 
@@ -73,50 +71,69 @@
 \setlength{\abovedisplayskip}{4pt}
 \setlength{\belowdisplayskip}{4pt}
 \handout{11}{線積分}
-\keybox{到達目標：弧長に沿う積分と、接線方向の仕事を区別して計算できる。
-曲線の表示・速度・向きをそろえ、ポテンシャルも活用しよう。}
+\keybox{曲線の長さ、スカラー場とベクトル場の線積分が計算できるようになる。}
 
 \topic{曲線の表示と弧長要素}
-区分的に $C^1$ 級の正則曲線 $C$ を
-$\vec r(t)=(x(t),y(t),z(t))$（$a\le t\le b$）で表す。
-パラメータが増える方向を曲線の向きとする。
+空間内の曲線 $C$ を
+$\vec r(t)=(x(t),y(t),z(t))$（$a\le t\le b$）で表す。曲線の長さは
 $$
- ds=|\vec r'(t)|\,dt
- =\sqrt{x'(t)^2+y'(t)^2+z'(t)^2}\,dt,\qquad
- \operatorname{Length}(C)=\int_a^b|\vec r'(t)|\,dt.
+\int_a^b |\vec r'(t)|\,dt = \int_a^b \sqrt{x'(t)^2+y'(t)^2+z'(t)^2}\,dt
 $$
-積分は曲線の各滑らかな部分で計算して足し合わせる。
+で定義される。
 
-
-\par\vspace{2pt}\noindent
-\begin{minipage}[b]{0.98\linewidth}\centering
-\begin{tikzpicture}[handout diagram,x=0.75cm,y=0.68cm]
-\draw[axis] (0,0) -- (3.3,0) node[right] {$x$};
- \draw[axis] (0,0) -- (0,2.5) node[above] {$y$};
- \draw[accent,semithick] plot[domain=0:1.3,samples=50] ({2*\x},{1.2*\x*\x});
- \fill[ink] (1.6,0.768) circle (1.7pt);
- \draw[->,ink,semithick] (1.6,0.768) -- (2.5,1.632) node[right] {$\vec r'(t)$};
- \draw[slice] plot[domain=0.8:1.0,samples=15] ({2*\x},{1.2*\x*\x});
- \node[left] at (0,1.2) {$ds=|\vec r'|\,dt$};
- \node[right] at (3.8,1.1) {速さは長さの変化率};
+\par\vspace{3pt}\noindent
+\begin{minipage}[c]{0.58\linewidth}
+\examplelabel{例（らせんの長さ）}\par
+らせんの曲線 $C$ を次のように表す。
+$$
+ \vec r(t)=(\cos t,\sin t,t),\qquad 0\le t\le 2\pi.
+$$
+各座標を $t$ で微分すると、速度は $\vec r'(t)=(-\sin t,\cos t,1)$ になる。その大きさを積分して長さを求める:
+$$
+ \begin{aligned}
+ &\sqrt{x'(t)^2+y'(t)^2+z'(t)^2}=\sqrt{\sin^2t+\cos^2t+1}=\sqrt2,\\
+ &C\text{ の長さ }=\int_0^{2\pi}\sqrt2\,dt=2\pi\sqrt2.
+ \end{aligned}
+$$
+\end{minipage}\hfill
+\begin{minipage}[c]{0.39\linewidth}\centering
+\begin{tikzpicture}[handout diagram,
+  x={(-0.48cm,-0.46cm)},y={(1.85cm,-0.28cm)},z={(0cm,0.59cm)}]
+ \draw[axis] (0,0,0) -- (1.42,0,0) node[left] {$x$};
+ \draw[axis] (0,0,0) -- (0,1.44,0) node[right] {$y$};
+ \draw[axis] (0,0,0) -- (0,0,7) node[above] {$z$};
+ \draw[guide] plot[variable=\t,domain=0:360,samples=73]
+   ({cos(\t)},{sin(\t)},0);
+ \draw[guide] (0,0,{2*pi}) -- (1,0,{2*pi});
+ \draw[accent,thick] plot[variable=\t,domain=0:360,samples=91]
+   ({cos(\t)},{sin(\t)},{rad(\t)});
+ \fill[accent] (1,0,0) circle (1.5pt) node[above left] {$t=0$};
+ \fill[accent] (1,0,{2*pi}) circle (1.5pt) node[above left] {$t=2\pi$};
+ \coordinate (T) at ({cos(70)},{sin(70)},{rad(70)});
+ \draw[->,ink,semithick] (T) --
+   ({cos(70)-0.55*sin(70)},{sin(70)+0.55*cos(70)},{rad(70)+0.55})
+   node[above right] {$\vec r'(t)$};
 \end{tikzpicture}\par
-{\small\color{muted}位置の変化はベクトル、弧長の変化は非負の量}\par
+{\small\color{muted}
+一周する間に高さが $2\pi$ 増える。}\par
 \end{minipage}
 \par\vspace{2pt}
 
-\topic{スカラー場の線積分：弧長に沿う総量}
+\topic{スカラー場の線積分}
 曲線上の連続なスカラー場 $f$ に対して
 $$
- \int_Cf\,ds:=\int_a^bf(\vec r(t))\,|\vec r'(t)|\,dt.
+ \int_Cf\,|d \vec{r}|:=\int_a^bf(\vec r(t))\,|\vec r'(t)|\,dt.
 $$
-$f$ が線密度なら、この積分は曲線状の物体の質量を表す。
-弧長要素は非負であり、曲線の向きを逆にしても値は変わらない。
-\par\examplelabel{例：単位円周上の $\int_Cx^2\,ds$。}
-$\vec r(t)=(\cos t,\sin t)$、$0\le t\le2\pi$、$|\vec r'|=1$ なので
-$$
- \int_Cx^2\,ds=\int_0^{2\pi}\cos^2t\,dt=\pi.
-$$
+$f$ が線密度なら、この積分は曲線状の物体の質量を表す。\\
 
+\par\examplelabel{例（らせん状の針金の質量）}\quad
+らせん $C$ に沿う針金の線密度を $\rho(x,y,z)=1+z/(2\pi)$ とする。
+曲線上の高さは $z=t$ なので、線密度は $1+t/(2\pi)$ になる。これに $|d \vec{r}|=\sqrt2\,dt$ を掛けて積分すると、針金の質量は
+$$
+ \int_C\rho\,|d \vec{r}|
+ =\sqrt2\int_0^{2\pi}\left(1+\frac{t}{2\pi}\right)dt
+ =3\pi\sqrt2.
+$$
 
 \topic{ベクトル場の線積分：仕事と循環}
 連続なベクトル場 $\vec F=(P,Q,R)$ に対して
@@ -125,112 +142,86 @@ $$
  :=\int_a^b\vec F(\vec r(t))\cdot\vec r'(t)\,dt
  =\int_C(P\,dx+Q\,dy+R\,dz).
 $$
-曲線の向きを逆にすると符号が変わる。閉曲線上の積分は $\oint_C$ とも書く。
-力の場なら仕事、速度場なら接線方向の流れの循環を表す。
-\par\examplelabel{例：$\vec F=(-y,x)$ と単位円周の反時計回り。}
-$$
- \vec F(\vec r(t))=(-\sin t,\cos t)=\vec r'(t),\qquad
- \oint_C\vec F\cdot d\vec r=\int_0^{2\pi}1\,dt=2\pi.
-$$
+力の場なら仕事を表す。\\
 
 
-\par\vspace{2pt}\noindent
-\begin{minipage}[b]{0.48\linewidth}\centering
-\begin{tikzpicture}[handout diagram,x=0.8cm,y=0.62cm]
-\draw[accent] (0,0) circle (1.25);
- \draw[slice] (-30:1.25) arc[start angle=-30,end angle=30,radius=1.25];
- \draw[slice] (150:1.25) arc[start angle=150,end angle=210,radius=1.25];
- \draw[axis] (-1.55,0) -- (1.75,0) node[right] {$x$};
- \draw[axis] (0,-1.5) -- (0,1.6) node[above] {$y$};
- \node[above right] at (0.8,0.8) {$x^2\,ds$};
- \node[below] at (0,-1.65) {向きを変えても同じ総量};
-\end{tikzpicture}\par
-{\small\color{muted}スカラー積分：各小区間に重みを付けて足す}\par
-\end{minipage}\hfill
-\begin{minipage}[b]{0.48\linewidth}\centering
-\begin{tikzpicture}[handout diagram,x=0.8cm,y=0.62cm]
-\draw[accent] (0,0) circle (1.25);
- \foreach \t in {0,90,180,270}{
-  \draw[->,ink,semithick] ({1.25*cos(\t)},{1.25*sin(\t)})
-    -- ({1.25*cos(\t)-0.45*sin(\t)},{1.25*sin(\t)+0.45*cos(\t)});}
- \draw[axis] (-1.7,0) -- (1.8,0) node[right] {$x$};
- \draw[axis] (0,-1.65) -- (0,1.8) node[above] {$y$};
- \node[right] at (1.85,0.95) {$\vec F=(-y,x)$};
- \node[right] at (1.85,-0.95) {$\vec F\cdot d\vec r>0$};
-\end{tikzpicture}\par
-{\small\color{muted}仕事：場と進む方向がそろえば正になる}\par
-\end{minipage}
-\par\vspace{2pt}
+\par\examplelabel{例（らせんに沿う仕事）}\quad
+らせん $C$ に沿って、力 $\vec F(x,y,z)=(-y,x,0)$ がする仕事を求める。
+曲線上で力は $\vec F(\vec r(t))=(-\sin t,\cos t,0)$ になる。速度 $\vec r'(t)=(-\sin t,\cos t,1)$ との内積をとると、
+$$
+ \vec F(\vec r(t))\cdot\vec r'(t)
+ =\sin^2t+\cos^2t+0\cdot1=1,\qquad
+ \int_C\vec F\cdot d\vec r=\int_0^{2\pi}1\,dt=2\pi.
+$$
 
 \newpage
-% Keep the remaining summary in the upper half of page 2.
+% 2ページ目の上半分に授業要約と例題の続きを置く。
 \noindent\begin{minipage}[b][\dimexpr0.5\textheight-\parskip\relax][t]{\linewidth}
 \topic{ポテンシャルと線積分の基本定理}
-$\phi$ が $C^1$ 級、$\vec F=\nabla\phi$、$C$ が $A$ から $B$ への曲線なら
+$C^1$ 級関数 $\phi\colon \mathbb R^3\to\mathbb R$ が $\vec F=\nabla\phi$ を満たすとき、
+$\phi$ を $\vec F$ のポテンシャルという。$A$ から $B$ に進む曲線 $C$ に対して、連鎖律より
 $$
- \int_C\nabla\phi\cdot d\vec r
+ \int_C\vec F\cdot d\vec r
  =\int_a^b\frac d{dt}\phi(\vec r(t))\,dt
  =\phi(B)-\phi(A).
 $$
-この値は端点だけで決まり、経路によらない。特に閉曲線では0になる。
-たとえば $\vec F=(x,y)$ は $\phi=(x^2+y^2)/2$ の勾配である。
+この値は両端点で決まる。特に閉曲線では $0$ になる。
+閉曲線に沿う積分が一つでも $0$ でなければ、ポテンシャルは存在しない。\\
 
-
-\topic{再パラメータ化と向き}
-同じ曲線を重複なく走る正則な表示へ変えても、弧長積分の値は変わらない。
-ベクトル場の線積分は、向きを保つ表示変更で値が保存される。
-曲線を何周も走れば、その回数に応じて積分も加算される。
-\keybox{$f\,ds$ には速度の大きさを、$\vec F\cdot d\vec r$ には速度ベクトルを使う。始点・終点と進む向きを必ず指定する。}
-
+\par\examplelabel{例（異なる経路での仕事）}\quad
+$\phi(x,y,z)=xyz$ とすると $\nabla\phi=(yz,zx,xy)$ である。
+$A=(0,0,0)$ から $B=(1,1,1)$ へ向かう二つの曲線を
+$C_1$ は $(t,t^2,t^3)$、$C_2$ は $(t,t^3,2t-t^2)$（いずれも $0\le t\le1$）で表すと、
+どちらに沿う仕事も
+$$
+ \int_{C_1}\nabla\phi\cdot d\vec r
+ =\int_{C_2}\nabla\phi\cdot d\vec r
+ =\phi(1,1,1)-\phi(0,0,0)=1
+$$
+となる。
 \par\vspace{2pt}\noindent
-\begin{minipage}[b]{0.48\linewidth}\centering
-\begin{tikzpicture}[handout diagram,x=1cm,y=0.8cm]
-\coordinate (A) at (0,0); \coordinate (B) at (3,1.5);
- \draw[->,accent,semithick] (A) .. controls (0.4,2.2) and (2.2,2.4) .. (B);
- \draw[->,ink,semithick] (A) .. controls (1.4,-0.3) and (2.4,0) .. (B);
- \fill[ink] (A) circle (1.5pt) node[below left] {$A$};
- \fill[ink] (B) circle (1.5pt) node[right] {$B$};
- \node at (1.5,1) {$\vec F=\nabla\phi$};
+\begin{minipage}[b]{\linewidth}\centering
+\begin{tikzpicture}[handout diagram,
+  x={(-0.75cm,-0.40cm)},y={(3.10cm,-0.50cm)},z={(0cm,2.22cm)}]
+ \draw[axis] (0,0,0) -- (1.42,0,0) node[left] {$x$};
+ \draw[axis] (0,0,0) -- (0,1.08,0) node[right] {$y$};
+ \draw[axis] (0,0,0) -- (0,0,1.13) node[above] {$z$};
+ \draw[accent,thick] plot[variable=\t,domain=0:1,samples=41]
+   (\t,{\t^2},{\t^3});
+ \draw[ink,dashed,semithick] plot[variable=\t,domain=0:1,samples=41]
+   (\t,{\t^3},{2*\t-\t^2});
+ \node[below right] at (0.82,{0.82^2},{0.82^3}) {$C_1$};
+ \node[above] at (0.70,{0.70^3},{2*0.70-0.70^2}) {$C_2$};
+ \fill[ink] (0,0,0) circle (1.5pt) node[below] {$A$};
+ \fill[ink] (1,1,1) circle (1.5pt) node[above right] {$B$};
 \end{tikzpicture}\par
-{\small\color{muted}ポテンシャルがあれば、経路を変えても同じ仕事}\par
-\end{minipage}\hfill
-\begin{minipage}[b]{0.48\linewidth}\centering
-\begin{tikzpicture}[handout diagram,x=1cm,y=0.8cm]
-\draw[axis] (0,0) -- (3,0) node[right] {$x$};
- \draw[axis] (0,0) -- (0,2.6) node[above] {$y$};
- \draw[->,accent,semithick] (0,0) -- (2.2,2.2);
- \draw[->,ink,semithick] (0,0) -- (2.2,0) -- (2.2,2.2);
- \node[below left] at (0,0) {$O$};
- \node[right] at (2.2,2.2) {$(1,1)$};
- \node[above left] at (1.2,1.3) {$C_1$};
- \node[right] at (2.2,1) {$C_2$};
- \node[below] at (2.2,0) {$(1,0)$};
-\end{tikzpicture}\par
-{\small\color{muted}$(-y,x)$ では $C_1$ の仕事は0、$C_2$ は1}\par
+{\small\color{muted}$A$ から $B$ への２つの曲線。}\par
 \end{minipage}
 \par\vspace{2pt}
+
 
 \end{minipage}\par\nointerlineskip
 % 2ページ目の下半分に演習問題と書き込み用の余白を置く。
 \noindent\begin{minipage}[b][0.5\textheight][t]{\linewidth}
 \exercises
 \begin{problems}
-\item 半径 $R>0$ の円周 $C$ について、$\int_C1\,ds$ と $\int_Cx^2\,ds$ を求めよ。
+\item $\vec r(t)=(3\cos t,3\sin t,4t)$（$0\le t\le\pi/2$）で表される曲線 $C$ の長さを求めよ。
 \problemspace
 
-\item $\vec r(t)=(t,t^2)$（$0\le t\le1$）で表される曲線に沿って、$\int_Cx\,ds$ を求めよ。
+\item $C$ を $\vec r(t)=\left(\cos t,\dfrac{\sin t}{\sqrt{2}},\dfrac{\sin t}{\sqrt{2}}\right)$（$0\le t\le\pi$）で表す。
+線積分 $\int_C(1+z)\,ds$ を求めよ。
 \problemspace
 
-\item $\vec F=(-y,x)$ を単位円周で時計回りに積分せよ。反時計回りの値との関係も説明せよ。
+\item $C$ を $\vec r(t)=(t,t^2,2t-t^3)$（$0\le t\le1$）で表し、$\vec F(x,y,z)=(y,x+y,1)$ とする。
+$\int_C\vec F\cdot d\vec r$ を内積を使って求めよ。$C$ の向きを逆にした場合の積分値も求めよ。
 \problemspace
 
-\item $\vec F=(x,y)$ の、$(0,0)$ から $(1,2)$ への線分に沿う仕事を、直接の積分とポテンシャルの両方で求めよ。
+\item 第3問の力の場 $\vec F$ の $\mathbb R^3$ 上でのポテンシャルを一つ求めよ。
 \problemspace
 
-\item $\vec F=(2xy,x^2+2y)$ のポテンシャルを求め、$(0,0)$ から $(1,2)$ への任意の区分的に滑らかな曲線に沿う線積分を求めよ。
-\problemspace
-
-\item $\vec F=(-y,x)$ を $(0,0)$ から $(1,1)$ へ積分する。対角線に沿う経路と、$(1,0)$ を経由する2本の線分の経路でそれぞれ計算し、経路依存性を確認せよ。
+\item $\mathbb R^3$ 上で $\vec H(x,y,z)=(-y,x,z)$ とする。
+閉曲線 $C$ は $\vec r(t)=(\cos t,\sin t,\sin(2t))$（$0\le t\le2\pi$）とする。
+$\int_C\vec H\cdot d\vec r$ を求め、$\mathbb R^3$ 上のポテンシャルの有無を判定せよ。
 \problemspace
 \end{problems}
 \end{minipage}
